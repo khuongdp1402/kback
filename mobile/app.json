@@ -9,7 +9,7 @@
     "scheme": "kback",
     "backgroundColor": "#fbf8f2",
     "extra": {
-      "kbackUrl": "https://kback-app.vercel.app"
+      "kbackUrl": "https://kback.store"
     },
     "ios": {
       "supportsTablet": false,

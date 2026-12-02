@@ -17,9 +17,9 @@ nội dung và mã nguồn hoàn toàn mới.
 npm install
 cp .env.example .env     # điền AUTH_SECRET; DATABASE_URL theo 1 trong 2 cách dưới
 
-# Cách A — Docker (Postgres 16 từ docker-compose.yml, cổng 5432):
-npm run db:docker
-#   DATABASE_URL="postgresql://kback:kback_secret_password_2026@localhost:5432/kback?schema=public"
+# Cách A — Docker dùng chung database `wedding-db` (cổng host 5433, app chạy cổng 3002):
+docker compose up -d --build
+#   DATABASE_URL="postgresql://wedding:wedding_secret@localhost:5433/kback?schema=public"
 
 # Cách B — không cần Docker (Prisma local Postgres, cổng 51214):
 npm run db:local
@@ -31,13 +31,13 @@ npm run dev
 
 Chạy cả Zalo Mini App ở local: xem [zalo-mini-app/README.md](zalo-mini-app/README.md).
 
-Mở [http://localhost:3000](http://localhost:3000). Đăng nhập bằng tài khoản demo:
+Mở [http://localhost:3002](http://localhost:3002) (Docker) hoặc [http://localhost:3000](http://localhost:3000) (`npm run dev`). Đăng nhập bằng tài khoản demo:
 
 - Người dùng: `demo@cashback.app` / `demo1234`
 - Quản trị viên: `admin@kback.app` / `admin1234` (vào `/admin` sau khi đăng nhập)
 
 Toàn bộ luồng nghiệp vụ chạy được ngay mà **không cần bất kỳ API key nào** nhờ các provider mock
-mô tả bên dưới. Production hiện chạy tại [kback-app.vercel.app](https://kback-app.vercel.app).
+mô tả bên dưới. Production hiện chạy tại [kback.store](https://kback.store) (Docker + `wedding-db` + Cloudflare Tunnel).
 
 ## Kiến trúc tích hợp bên ngoài
 
@@ -87,7 +87,7 @@ Shopee hoạt động ngay mà không phụ thuộc việc AccessTrade mở duy�
 
 **Kích hoạt**:
 1. Đăng ký tại affiliate.shopee.vn (tài khoản Shopee + 1 kênh phân phối, ví dụ chính domain
-   `kback-app.vercel.app` — không có yêu cầu follower tối thiểu công khai).
+   `kback.store` — không có yêu cầu follower tối thiểu công khai).
 2. Lấy App ID + Secret Key ở mục "Open API" trên dashboard.
 3. **Bắt buộc trước khi bật thật**: xác minh lại format ký request (SHA256 signing) bằng công cụ
    [API Explorer](https://open-api.affiliate.shopee.vn/explorer/v2) — format hiện tại trong code

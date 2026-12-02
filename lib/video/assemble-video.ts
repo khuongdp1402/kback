@@ -13,10 +13,9 @@ if (ffmpegPath) ffmpeg.setFfmpegPath(ffmpegPath);
  * sequence order, muxes in the uploaded background-music track (if any), and uploads the final
  * file via the storage abstraction.
  *
- * Requires ffmpeg, which does not run reliably on Vercel serverless — this is meant to run via
- * `npm run assemble-worker` (scripts/assemble-worker.ts) on a machine with ffmpeg available,
- * polling the same database the deployed app writes to. Calling it directly from a serverless
- * request handler will fail or time out.
+ * Requires ffmpeg — this is meant to run via `npm run assemble-worker` (or the `video-worker`
+ * Docker service) in scripts/assemble-worker.ts, polling the same database the web app writes to
+ * so heavy video encoding never blocks HTTP request handlers.
  */
 export async function assembleVideo(videoId: string): Promise<void> {
   const video = await prisma.generatedVideo.findUnique({

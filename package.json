@@ -9,17 +9,16 @@
     "start": "next start",
     "lint": "eslint",
     "db:seed": "tsx prisma/seed.ts",
-    "db:docker": "docker compose up -d postgres",
     "db:local": "prisma dev --name kback --detach",
     "db:migrate": "prisma migrate deploy",
     "db:setup": "prisma migrate deploy && tsx prisma/seed.ts",
+    "docker:up": "docker compose up -d --build",
     "assemble-worker": "tsx scripts/assemble-worker.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
-    "@vercel/blob": "^2.8.0",
     "bcryptjs": "^3.0.3",
     "dotenv": "^16.4.7",
     "ffmpeg-static": "^5.3.0",

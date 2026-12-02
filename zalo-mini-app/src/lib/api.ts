@@ -1,6 +1,6 @@
 import { authorize, getAccessToken } from "zmp-sdk/apis";
 
-const API_BASE = (import.meta.env.VITE_KBACK_API_URL || "https://kback-app.vercel.app").replace(/\/+$/, "");
+const API_BASE = (import.meta.env.VITE_KBACK_API_URL || "https://kback.store").replace(/\/+$/, "");
 
 /** Mirrors lib/cashback-rate.ts CashbackEstimate on the backend. */
 export interface CashbackEstimate {

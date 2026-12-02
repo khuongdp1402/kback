@@ -54,7 +54,7 @@
 
 ### Giai đoạn 1 (Tuần 1–2): Triển khai "Bộ đôi thực chiến" — **Involve Asia + MasOffer** (giữ AccessTrade làm phụ)
 1. **Đăng ký đồng thời 2 network chính:**
-   - **Involve Asia:** Mở ngay các offer **Lazada VN, TikTok Shop, Agoda, Klook, Trip.com, Shopee VN** (khai báo website `https://kback-app.vercel.app` thuộc nhóm *Cashback / Loyalty*). Tận dụng Deeplink API + Postback S2S cực chuẩn.
+   - **Involve Asia:** Mở ngay các offer **Lazada VN, TikTok Shop, Agoda, Klook, Trip.com, Shopee VN** (khai báo website `https://kback.store` thuộc nhóm *Cashback / Loyalty*). Tận dụng Deeplink API + Postback S2S cực chuẩn.
    - **MasOffer:** Đăng ký làm nguồn dự phòng cho **Shopee, Lazada, Tiki** với Publisher API tài liệu tiếng Việt, rút tiền VND nhanh.
 2. **Bật ngay 3 nhóm chiến dịch dễ duyệt để chạy tiền thật sớm (không bị kẹt chờ Shopee):**
    - **TikTok Shop** (hoa hồng cao 5%–15%, tăng trưởng nhanh nhất).
@@ -70,4 +70,4 @@
 Hiện tại KBack đã có kiến trúc adapter sạch ở `lib/affiliate/`:
 - Chỉ cần nâng cấp `Shop` thêm cột `affiliateProvider` (ví dụ `INVOLVE_ASIA`, `MASOFFER`, `ACCESSTRADE`, `ECOMOBI`, `RENTRACKS`) + `externalOfferId`.
 - Khi 1 network tạm ngưng Shopee, Admin chỉ cần vào `/admin/shops` đổi provider của shop Shopee từ `ACCESSTRADE` sang `INVOLVE_ASIA` hoặc `MASOFFER` trong **5 giây — không cần sửa code hay deploy lại!**
-- Bổ sung 1 Vercel Cron Job (chạy mỗi 2–4 giờ) kéo Conversion API từ các network về đối soát song song với Postback S2S để tỷ lệ mất đơn = 0%.
+- Bổ sung 1 Cron Job (chạy mỗi 2–4 giờ qua Docker worker / Cloudflare Cron Trigger) kéo Conversion API từ các network về đối soát song song với Postback S2S để tỷ lệ mất đơn = 0%.

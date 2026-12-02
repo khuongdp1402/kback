@@ -3,10 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { assembleVideo } from "@/lib/video/assemble-video";
 
 /**
- * Local worker for the ffmpeg render step that can't run on serverless hosts (see
- * lib/video/assemble-video.ts). Run this on any machine with ffmpeg available, pointed at the
- * SAME DATABASE_URL as the deployed app (e.g. Vercel) — it polls for GeneratedVideo rows whose
- * clips are all done but haven't been rendered yet, and renders them here.
+ * Background worker for the ffmpeg render step (see lib/video/assemble-video.ts). Run this on a
+ * machine or Docker container with ffmpeg available, pointed at the SAME DATABASE_URL as the web
+ * app — it polls for GeneratedVideo rows whose clips are all done and renders them here.
  *
  * Usage: npm run assemble-worker
  */

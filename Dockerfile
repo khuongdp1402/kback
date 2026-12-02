@@ -39,7 +39,7 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY scripts/docker-entrypoint.sh ./scripts/docker-entrypoint.sh
 
-RUN mkdir -p /app/public/uploads /app/public/generated && chmod +x ./scripts/docker-entrypoint.sh
+RUN sed -i 's/\r$//' ./scripts/docker-entrypoint.sh && mkdir -p /app/public/uploads /app/public/generated && chmod +x ./scripts/docker-entrypoint.sh
 
 EXPOSE 3000
 

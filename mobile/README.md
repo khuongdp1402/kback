@@ -1,7 +1,7 @@
 # KBack Mobile — WebView shell
 
 Ứng dụng di động native (Android/iOS) cho KBack — một khung WebView mỏng bọc ngoài web app
-KBack đã có (`kback-app.vercel.app`), dùng chung **100% UI và API** với bản web. Không có logic
+KBack (self-hosted qua Docker + Cloudflare Tunnel), dùng chung **100% UI và API** với bản web. Không có logic
 nghiệp vụ riêng ở đây — mọi tính năng (đăng nhập, ví, shop, admin, liên kết Telegram) hoạt động
 y hệt trình duyệt, chỉ khác là chạy trong 1 app có icon riêng, không có thanh địa chỉ.
 
@@ -25,14 +25,12 @@ khi `expo start` đang chạy.
 
 ## Cấu hình URL
 
-`app.json` → `expo.extra.kbackUrl` trỏ tới `https://kback-app.vercel.app` (production) mặc định.
-Đổi giá trị này (hoặc set biến môi trường tương ứng qua EAS) nếu cần trỏ vào 1 preview
-deployment khác lúc test.
+`app.json` → `expo.extra.kbackUrl` trỏ tới `https://kback.store` (production) mặc định.
+Đổi giá trị này (hoặc set biến môi trường tương ứng qua EAS) trước khi build bản phát hành.
 
 ## Danh sách host được phép mở trong WebView (`App.tsx` → `IN_APP_HOSTS`)
 
-- `kback-app.vercel.app` — chính app KBack
-- `*.vercel.app` — preview deployments lúc dev
+- Host của `expo.extra.kbackUrl` — chính app KBack (tự động trích xuất từ `KBACK_URL`)
 - `go.isclix.com`, `shorten.asia`, `click.accesstrade.vn` — chuỗi redirect tracking của
   AccessTrade khi bấm "Mua ngay", để link tracking chạy trọn trong WebView trước khi thoát ra
   trang sản phẩm thật

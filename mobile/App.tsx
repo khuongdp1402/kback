@@ -17,7 +17,15 @@ import Constants from "expo-constants";
 // dev against a tunneled dev server; defaults to production.
 const KBACK_URL: string =
   (Constants.expoConfig?.extra?.kbackUrl as string | undefined) ??
-  "https://kback-app.vercel.app";
+  "https://kback.store";
+
+const KBACK_HOST = (() => {
+  try {
+    return new URL(KBACK_URL).hostname;
+  } catch {
+    return "";
+  }
+})();
 
 // Hosts that should open inside the WebView (KBack itself, its auth flow, and AccessTrade's
 // tracking domains so "Mua ngay" redirects land the user on the real merchant page without
@@ -25,8 +33,7 @@ const KBACK_URL: string =
 // the system browser — buying on Shopee/Tiki should use their real app/site experience, not be
 // trapped inside KBack's WebView.
 const IN_APP_HOSTS = [
-  "kback-app.vercel.app",
-  "vercel.app", // preview deployments during dev
+  ...(KBACK_HOST ? [KBACK_HOST] : []),
   "go.isclix.com", // AccessTrade deep link redirect chain
   "shorten.asia", // AccessTrade short links
   "click.accesstrade.vn",

@@ -17,7 +17,7 @@ function createPrismaClient() {
     globalForPrisma.pgPool ??
     new Pool({
       connectionString,
-      max: process.env.VERCEL ? 5 : 10,
+      max: 10,
       idleTimeoutMillis: 20_000,
       connectionTimeoutMillis: 10_000,
     });

@@ -84,7 +84,7 @@ async function handleStart(chatId: number, text: string) {
   if (!code) {
     await sendTelegramMessage(
       chatId,
-      "Chào mừng đến với KBack Bot! 👋\n\nĐể liên kết tài khoản, vào https://kback-app.vercel.app/telegram khi đã đăng nhập, lấy mã 6 số rồi gửi cho mình dạng: /start 123456",
+      `Chào mừng đến với KBack Bot! 👋\n\nĐể liên kết tài khoản, vào ${getAppPublicUrl()}/telegram khi đã đăng nhập, lấy mã 6 số rồi gửi cho mình dạng: /start 123456`,
     );
     return;
   }
@@ -97,7 +97,7 @@ async function handleStart(chatId: number, text: string) {
   if (!linkCode || linkCode.usedAt || linkCode.expiresAt < new Date()) {
     await sendTelegramMessage(
       chatId,
-      "Mã liên kết không hợp lệ hoặc đã hết hạn. Vào lại https://kback-app.vercel.app/telegram để lấy mã mới.",
+      `Mã liên kết không hợp lệ hoặc đã hết hạn. Vào lại ${getAppPublicUrl()}/telegram để lấy mã mới.`,
     );
     return;
   }
@@ -174,7 +174,7 @@ async function requireLinkedUser(chatId: number) {
   if (!user) {
     await sendTelegramMessage(
       chatId,
-      "Bạn chưa liên kết tài khoản KBack. Vào https://kback-app.vercel.app/telegram khi đã đăng nhập để lấy mã liên kết.",
+      `Bạn chưa liên kết tài khoản KBack. Vào ${getAppPublicUrl()}/telegram khi đã đăng nhập để lấy mã liên kết.`,
     );
     return null;
   }

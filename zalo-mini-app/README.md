@@ -40,7 +40,7 @@ Chế độ mock bị **tắt cứng khi `NODE_ENV=production`**.
 
 1. Tạo Zalo App tại [developers.zalo.me](https://developers.zalo.me), bật sản phẩm **Mini App**.
    Lấy **App Secret** → điền `ZALO_APP_SECRET` vào `.env` của backend.
-2. Trong trang quản lý Mini App: thêm domain backend (vd. `kback-app.vercel.app`) vào danh sách
+2. Trong trang quản lý Mini App: thêm domain backend (`kback.store`) vào danh sách
    **domain được phép gọi API**, nếu không mọi `fetch` sẽ bị chặn.
 3. Cài CLI và đăng nhập: `npm i -g zmp-cli` → `zmp login`.
 4. `npm run build` → `zmp deploy` (upload thư mục `www/`), chọn bản **Testing** để quét QR thử

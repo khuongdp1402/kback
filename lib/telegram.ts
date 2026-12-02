@@ -18,7 +18,7 @@ export function getBotUsername(): string | undefined {
 }
 
 export function getAppPublicUrl(): string {
-  return (process.env.APP_PUBLIC_URL?.trim() || "https://kback-app.vercel.app").replace(/\/+$/, "");
+  return (process.env.APP_PUBLIC_URL?.trim() || "https://kback.store").replace(/\/+$/, "");
 }
 
 export interface TelegramInlineKeyboardMarkup {

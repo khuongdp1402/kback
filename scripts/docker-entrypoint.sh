@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-echo "==> [1/3] Áp dụng Prisma migrations lên PostgreSQL nội bộ..."
+echo "==> [1/3] Áp dụng Prisma migrations lên PostgreSQL (wedding-db)..."
 npx prisma migrate deploy
 
 echo "==> [2/3] Nạp dữ liệu mặc định (Shops & tài khoản demo/admin, idempotent)..."
