@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Box, Button, Input, Page, Select, Spinner, Text, useSnackbar } from "zmp-ui";
 import { api, ApiError, formatVnd, type MeResponse } from "../lib/api";
+import { NotificationsCard } from "../components/notifications-card";
 
 const BANKS = ["Vietcombank", "Techcombank", "BIDV", "VietinBank", "MB Bank", "ACB", "VPBank", "Sacombank", "TPBank", "Agribank"];
 
@@ -175,6 +176,8 @@ export default function WalletPage() {
           </Text>
         )}
       </Box>
+
+      <NotificationsCard />
 
       <Box className="kb-card">
         <Text.Title size="small">Đơn hàng hoàn tiền</Text.Title>

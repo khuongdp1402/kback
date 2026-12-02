@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 import { prisma } from "@/lib/prisma";
-import { getAffiliateProvider } from "@/lib/affiliate";
+import { getProviderForShop } from "@/lib/affiliate";
 
 /**
  * Creates (or re-creates) the static affiliate link for a Product. Unlike the pure string-only
@@ -25,15 +25,11 @@ export async function createProductAffiliateLink(
   if (!product) return { ok: false, error: "Không tìm thấy sản phẩm" };
 
   const trackingId = randomUUID();
-  const provider = getAffiliateProvider();
+  const { provider, campaignId } = getProviderForShop(product.shop);
 
   let trackedUrl: string;
   try {
-    const result = await provider.createDeepLink({
-      targetUrl: product.sourceUrl,
-      subId: trackingId,
-      campaignId: product.shop.accessTradeCampaignId ?? undefined,
-    });
+    const result = await provider.createDeepLink({ targetUrl: product.sourceUrl, subId: trackingId, campaignId });
     trackedUrl = result.trackedUrl;
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : "Tạo deep link thất bại" };
@@ -46,6 +42,7 @@ export async function createProductAffiliateLink(
       trackingId,
       targetUrl: product.sourceUrl,
       sourceUrl: product.sourceUrl,
+      provider: provider.name,
     },
   });
 

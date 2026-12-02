@@ -59,12 +59,16 @@ model User {
   /// TLD (see lib/zalo/users.ts) since email is required — it is never mailed or shown.
   zaloUserId    String?        @unique
   avatarUrl     String?
+  /// When the user accepted requestSendNotification() in the Zalo Mini App. null = never asked
+  /// or declined — Zalo pushes are skipped, in-app notifications still work.
+  zaloNotifyOptInAt DateTime?
   createdAt     DateTime       @default(now())
   clicks        Click[]
   transactions  Transaction[]
   payoutRequests PayoutRequest[]
   telegramLinkCodes TelegramLinkCode[]
   createdProducts Product[]
+  notifications UserNotification[]
 }
 
 /// Short-lived one-time code shown on /telegram for the user to send to the bot as
@@ -93,6 +97,13 @@ model Shop {
   /// AccessTrade). Required for real Deep Link API calls once AFFILIATE_PROVIDER=accesstrade;
   /// unused while running on the mock provider.
   accessTradeCampaignId String?
+  /// Per-shop affiliate network override ("accesstrade" | "shopee_direct" | "rentracks" | "mock").
+  /// null = use the global AFFILIATE_PROVIDER. Lets Shopee run through Shopee direct / Rentracks
+  /// while Lazada/Tiki/TikTok stay on AccessTrade (see lib/affiliate/index.ts).
+  affiliateProvider String?
+  /// Campaign/program id on the overriding network (e.g. Rentracks campaign id). AccessTrade
+  /// keeps using accessTradeCampaignId above.
+  affiliateCampaignId String?
   createdAt     DateTime      @default(now())
   clicks        Click[]
   transactions  Transaction[]
@@ -108,6 +119,9 @@ model Click {
   /// Original product/share URL pasted by the user, when the click originated from the
   /// "paste a link" flow instead of picking a shop from the catalog.
   sourceUrl   String?
+  /// Affiliate network that created this tracked link — conversions for it must be parsed /
+  /// polled with the same network. null on clicks created before per-shop routing existed.
+  provider    String?
   createdAt   DateTime      @default(now())
   user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   shop        Shop          @relation(fields: [shopId], references: [id], onDelete: Cascade)
@@ -175,12 +189,39 @@ model Product {
   /// sourceUrl) creates a new Click and repoints this — old Clicks are kept for history instead
   /// of being deleted, so past tracking data isn't lost.
   clickId           String?            @unique
+  /// Set = shown on the public "Deal hot" feed (/deals, Mini App tab). Viewers never get the
+  /// admin's affiliateDeepLink: "Mua" creates a fresh link with the viewer's own subId, so each
+  /// buyer earns their own cashback and nobody is rewarded for other people's purchases.
+  feedPublishedAt   DateTime?
+  /// Short deal tagline on the feed card, e.g. "Giảm 40% hôm nay".
+  feedNote          String             @default("")
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
   shop              Shop               @relation(fields: [shopId], references: [id], onDelete: Cascade)
   createdBy         User?              @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
   click             Click?             @relation(fields: [clickId], references: [id], onDelete: SetNull)
   videos            GeneratedVideo[]
+
+  @@index([feedPublishedAt])
+}
+
+/// In-app notification ("Đơn đã ghi nhận", "Tiền hoàn đã về ví"...). Always stored here so the
+/// web + Mini App can list them; additionally pushed through the Zalo OA when configured and the
+/// user opted in (see lib/notify).
+model UserNotification {
+  id        String    @id @default(cuid())
+  userId    String
+  kind      String
+  title     String
+  body      String
+  url       String?
+  readAt    DateTime?
+  /// Delivery result on the Zalo channel: null = not attempted, "sent", "skipped", "failed:<reason>".
+  zaloStatus String?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }
 
 model GeneratedVideo {

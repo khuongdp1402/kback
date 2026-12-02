@@ -45,6 +45,24 @@ services:
     networks:
       - wedding-net
 
+  # Pulls conversions from networks without push postbacks (Shopee direct) every 30 minutes.
+  # Needs CRON_SECRET in .env.docker (same value the app reads).
+  cron:
+    image: curlimages/curl:8.11.1
+    container_name: kback-cron
+    restart: unless-stopped
+    env_file:
+      - path: .env.docker
+        required: false
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - 'while true; do curl -fsS -m 300 -X POST -H "Authorization: Bearer $$CRON_SECRET" http://app:3000/api/cron/affiliate-sync || echo "[cron] affiliate-sync failed"; echo; sleep 1800; done'
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - wedding-net
+
   tunnel:
     image: cloudflare/cloudflared:latest
     container_name: kback-tunnel

@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "crypto";
-import { prisma } from "@/lib/prisma";
 import { getAffiliateProvider } from "@/lib/affiliate";
-import { getMembershipStatus } from "@/lib/membership";
+import { recordConversion } from "@/lib/affiliate/record-conversion";
 
 function safeEquals(a: string, b: string): boolean {
   const bufA = Buffer.from(a, "utf8");
@@ -33,69 +32,54 @@ function verifyAffiliateWebhookAuth(request: Request, providerName: string): boo
   return false;
 }
 
+/** Query params (minus our own control params) merged under the body — some networks only send GET. */
+async function readPayload(request: Request): Promise<Record<string, unknown> | null> {
+  const query: Record<string, unknown> = {};
+  new URL(request.url).searchParams.forEach((value, key) => {
+    if (key !== "secret" && key !== "provider") query[key] = value;
+  });
+  if (request.method === "GET") return query;
+
+  const type = request.headers.get("content-type") ?? "";
+  let body: unknown = null;
+  if (type.includes("application/x-www-form-urlencoded") || type.includes("multipart/form-data")) {
+    const form = await request.formData().catch(() => null);
+    if (form) body = Object.fromEntries([...form.entries()].map(([k, v]) => [k, String(v)]));
+  } else {
+    body = await request.json().catch(() => null);
+  }
+  if (body && typeof body === "object" && !Array.isArray(body)) return { ...query, ...(body as object) };
+  return Object.keys(query).length > 0 ? query : null;
+}
+
 /**
- * Inbound postback endpoint for the affiliate network. Point AccessTrade's postback URL
- * (or your chosen network's equivalent) at:
- *   POST https://<your-domain>/api/webhooks/affiliate?secret=<AFFILIATE_WEBHOOK_SECRET>
- * or send header `X-Webhook-Secret: <AFFILIATE_WEBHOOK_SECRET>`.
+ * Inbound postback endpoint for affiliate networks. One URL per network:
+ *   https://<domain>/api/webhooks/affiliate?provider=accesstrade&secret=<AFFILIATE_WEBHOOK_SECRET>
+ *   https://<domain>/api/webhooks/affiliate?provider=rentracks&secret=<AFFILIATE_WEBHOOK_SECRET>
+ * (or header `X-Webhook-Secret`). Without ?provider= the global AFFILIATE_PROVIDER parses it.
+ * Shopee direct has no push postback — see /api/cron/affiliate-sync.
  */
-export async function POST(request: Request) {
-  const provider = getAffiliateProvider();
+async function handle(request: Request) {
+  const providerParam = new URL(request.url).searchParams.get("provider");
+  const provider = getAffiliateProvider(providerParam);
 
   if (!verifyAffiliateWebhookAuth(request, provider.name)) {
     return NextResponse.json({ error: "Unauthorized webhook request" }, { status: 401 });
   }
 
-  const body = await request.json().catch(() => null);
-  const conversion = provider.parseConversionPayload(body);
-
+  const conversion = provider.parseConversionPayload(await readPayload(request));
   if (!conversion) {
     return NextResponse.json({ error: "Payload không hợp lệ" }, { status: 400 });
   }
 
-  if (conversion.orderAmount < 0 || conversion.commissionAmount < 0) {
-    return NextResponse.json({ error: "Giá trị giao dịch không hợp lệ" }, { status: 400 });
+  const result = await recordConversion(conversion);
+  if (!result.ok) {
+    return result.error === "click_not_found"
+      ? NextResponse.json({ error: "Không tìm thấy click tương ứng" }, { status: 404 })
+      : NextResponse.json({ error: "Giá trị giao dịch không hợp lệ" }, { status: 400 });
   }
-
-  const click = await prisma.click.findUnique({ where: { trackingId: conversion.subId } });
-  if (!click) {
-    return NextResponse.json({ error: "Không tìm thấy click tương ứng" }, { status: 404 });
-  }
-
-  const status =
-    conversion.status === "CONFIRMED"
-      ? "CONFIRMED"
-      : conversion.status === "REJECTED"
-        ? "REJECTED"
-        : "PENDING";
-
-  const membership = await getMembershipStatus(click.userId);
-  const baseCashbackAmount = conversion.commissionAmount;
-  const cashbackAmount = Math.round(baseCashbackAmount * membership.shareRate * 100) / 100;
-
-  await prisma.transaction.upsert({
-    where: { clickId: click.id },
-    create: {
-      userId: click.userId,
-      shopId: click.shopId,
-      clickId: click.id,
-      orderAmount: conversion.orderAmount,
-      baseCashbackAmount,
-      cashbackAmount,
-      memberTier: membership.tier,
-      status,
-      externalOrderId: conversion.externalOrderId,
-      confirmedAt: status === "CONFIRMED" ? new Date() : null,
-    },
-    update: {
-      orderAmount: conversion.orderAmount,
-      baseCashbackAmount,
-      cashbackAmount,
-      status,
-      externalOrderId: conversion.externalOrderId,
-      confirmedAt: status === "CONFIRMED" ? new Date() : null,
-    },
-  });
-
   return NextResponse.json({ ok: true });
 }
+
+export const GET = handle;
+export const POST = handle;

@@ -21,6 +21,8 @@ interface Product {
   imageSource: string;
   sourceUrl: string;
   affiliateDeepLink: string | null;
+  feedPublishedAt: Date | string | null;
+  feedNote: string;
   createdBy: { name: string } | null;
   shop: Shop;
   videos: { id: string; status: string }[];
@@ -33,6 +35,8 @@ const emptyForm = {
   imageUrl: "",
   imageSource: "UPLOADED" as "UPLOADED" | "AI_GENERATED",
   sourceUrl: "",
+  onFeed: false,
+  feedNote: "",
 };
 
 export function ProductManager({
@@ -70,6 +74,8 @@ export function ProductManager({
       imageUrl: product.imageUrl,
       imageSource: product.imageSource as "UPLOADED" | "AI_GENERATED",
       sourceUrl: product.sourceUrl,
+      onFeed: Boolean(product.feedPublishedAt),
+      feedNote: product.feedNote,
     });
   }
 
@@ -232,6 +238,28 @@ export function ProductManager({
             />
           </div>
 
+          <div className="sm:col-span-2 grid gap-3 rounded-xl border border-border p-4 sm:grid-cols-2">
+            <label className="flex items-center gap-2 text-sm font-medium text-foreground">
+              <input
+                type="checkbox"
+                checked={form.onFeed}
+                onChange={(e) => setForm({ ...form, onFeed: e.target.checked })}
+                className="h-4 w-4 accent-[var(--brand)]"
+              />
+              Đăng lên Deal hot (trang /deals + Zalo Mini App)
+            </label>
+            <input
+              value={form.feedNote}
+              maxLength={80}
+              onChange={(e) => setForm({ ...form, feedNote: e.target.value })}
+              className="w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-foreground"
+              placeholder="Dòng nổi bật, vd: Giảm 40% hôm nay"
+            />
+            <p className="text-xs text-muted-foreground sm:col-span-2">
+              Người xem bấm “Mua” sẽ nhận link hoàn tiền của chính họ — không dùng link affiliate của admin.
+            </p>
+          </div>
+
           <div className="sm:col-span-2 space-y-3 rounded-xl border border-border p-4">
             <p className="text-sm font-medium text-foreground">Ảnh sản phẩm</p>
             {form.imageUrl && (
@@ -333,6 +361,7 @@ export function ProductManager({
               </div>
             </div>
             <div className="flex items-center gap-3">
+              {product.feedPublishedAt && <Badge tone="success">Deal hot</Badge>}
               <Badge tone={product.affiliateDeepLink ? "success" : "warning"}>
                 {product.affiliateDeepLink ? "Có link affiliate" : "Chưa có link"}
               </Badge>

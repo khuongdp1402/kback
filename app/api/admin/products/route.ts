@@ -11,6 +11,8 @@ const productSchema = z.object({
   imageUrl: z.string().url(),
   imageSource: z.enum(["UPLOADED", "AI_GENERATED"]).default("UPLOADED"),
   sourceUrl: z.string().url(),
+  onFeed: z.boolean().default(false),
+  feedNote: z.string().trim().max(80).default(""),
 });
 
 export async function GET() {
@@ -41,7 +43,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Shop không tồn tại" }, { status: 404 });
   }
 
-  const product = await prisma.product.create({ data: parsed.data });
+  const { onFeed, ...fields } = parsed.data;
+  const product = await prisma.product.create({
+    data: { ...fields, feedPublishedAt: onFeed ? new Date() : null },
+  });
 
   // Creates a real Click (attributed to this admin) so the link gets AccessTrade tracking —
   // see lib/create-product-affiliate-link.ts. Product is still created even if this fails.

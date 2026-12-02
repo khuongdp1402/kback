@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAdminSession } from "@/lib/require-admin";
+import { PROVIDER_KINDS } from "@/lib/affiliate";
 
 const updateSchema = z.object({
   name: z.string().min(1).optional(),
@@ -11,6 +12,8 @@ const updateSchema = z.object({
   baseUrl: z.string().url().optional(),
   description: z.string().optional(),
   accessTradeCampaignId: z.string().nullable().optional(),
+  affiliateProvider: z.enum(PROVIDER_KINDS).nullable().optional(),
+  affiliateCampaignId: z.string().nullable().optional(),
 });
 
 export async function PATCH(

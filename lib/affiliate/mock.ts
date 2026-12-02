@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { getMembershipStatus } from "@/lib/membership";
+import { recordConversion } from "./record-conversion";
 import type {
   AffiliateProvider,
   ConversionPayload,
@@ -31,12 +31,14 @@ export class MockAffiliateProvider implements AffiliateProvider {
     if (!raw || typeof raw !== "object") return null;
     const body = raw as Partial<ConversionPayload>;
     if (!body.subId || !body.externalOrderId) return null;
+    const status = body.status === "CONFIRMED" || body.status === "REJECTED" ? body.status : "PENDING";
     return {
-      subId: body.subId,
-      externalOrderId: body.externalOrderId,
-      orderAmount: body.orderAmount ?? 0,
-      commissionAmount: body.commissionAmount ?? 0,
-      status: body.status ?? "PENDING",
+      subId: String(body.subId),
+      externalOrderId: String(body.externalOrderId),
+      // Query-string postbacks arrive as strings.
+      orderAmount: Number(body.orderAmount ?? 0),
+      commissionAmount: Number(body.commissionAmount ?? 0),
+      status,
     };
   }
 
@@ -55,35 +57,22 @@ export class MockAffiliateProvider implements AffiliateProvider {
         const existing = await prisma.transaction.findUnique({ where: { clickId: click.id } });
         if (existing) return;
 
-        const orderAmount = randomOrderAmount();
-        const baseCashbackAmount = round2((orderAmount * click.shop.cashbackRate) / 100);
-
-        // Split the raw affiliate commission according to the user's current membership tier.
-        const membership = await getMembershipStatus(click.userId);
-        const cashbackAmount = round2(baseCashbackAmount * membership.shareRate);
-
-        await prisma.transaction.create({
-          data: {
-            userId: click.userId,
-            shopId: click.shopId,
-            clickId: click.id,
-            orderAmount,
-            baseCashbackAmount,
-            cashbackAmount,
-            memberTier: membership.tier,
-            status: "PENDING",
-            externalOrderId: `MOCK-${click.trackingId}`,
-          },
-        });
+        // Same pipeline as real postbacks (membership split + notifications).
+        const conversion = {
+          subId,
+          externalOrderId: `MOCK-${click.trackingId}`,
+          orderAmount: randomOrderAmount(),
+          commissionAmount: 0,
+          status: "PENDING" as const,
+        };
+        conversion.commissionAmount = round2((conversion.orderAmount * click.shop.cashbackRate) / 100);
+        await recordConversion(conversion);
 
         // Simulate the merchant confirming the order a bit later.
         const confirmDelayMs = 15_000 + Math.floor(Math.random() * 15_000);
         setTimeout(async () => {
           try {
-            await prisma.transaction.updateMany({
-              where: { clickId: click.id, status: "PENDING" },
-              data: { status: "CONFIRMED", confirmedAt: new Date() },
-            });
+            await recordConversion({ ...conversion, status: "CONFIRMED" });
           } catch {
             // Best-effort demo simulation; ignore failures (e.g. dev server restarted).
           }

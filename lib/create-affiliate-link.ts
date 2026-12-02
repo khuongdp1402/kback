@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 import { prisma } from "@/lib/prisma";
-import { getAffiliateProvider } from "@/lib/affiliate";
+import { getProviderForShop } from "@/lib/affiliate";
 import { detectNetworkFromUrl, UnrecognizedLinkError } from "@/lib/link-detect";
 import { getMembershipStatus } from "@/lib/membership";
 import { buildEstimate, type CashbackEstimate } from "@/lib/cashback-rate";
@@ -63,14 +63,10 @@ export async function createAffiliateLinkForUser(
   const { shop, normalizedUrl } = detected;
 
   const trackingId = randomUUID();
-  const provider = getAffiliateProvider();
+  const { provider, campaignId } = getProviderForShop(shop);
 
   const [{ trackedUrl }, membership] = await Promise.all([
-    provider.createDeepLink({
-      targetUrl: normalizedUrl,
-      subId: trackingId,
-      campaignId: shop.accessTradeCampaignId ?? undefined,
-    }),
+    provider.createDeepLink({ targetUrl: normalizedUrl, subId: trackingId, campaignId }),
     getMembershipStatus(userId),
   ]);
 
@@ -81,6 +77,7 @@ export async function createAffiliateLinkForUser(
       trackingId,
       targetUrl: normalizedUrl,
       sourceUrl: rawUrl,
+      provider: provider.name,
     },
   });
 

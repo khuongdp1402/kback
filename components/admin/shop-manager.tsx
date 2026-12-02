@@ -15,9 +15,20 @@ interface Shop {
   baseUrl: string;
   description: string;
   accessTradeCampaignId: string | null;
+  affiliateProvider: string | null;
+  affiliateCampaignId: string | null;
 }
 
 const networks = ["SHOPEE", "LAZADA", "TIKI", "TIKTOK", "SHOPEEFOOD"];
+
+/** Mirrors PROVIDER_KINDS in lib/affiliate (server-only module). "" = global AFFILIATE_PROVIDER. */
+const providerOptions = [
+  { value: "", label: "Mặc định (AFFILIATE_PROVIDER)" },
+  { value: "accesstrade", label: "AccessTrade" },
+  { value: "rentracks", label: "Rentracks" },
+  { value: "shopee_direct", label: "Shopee Affiliate (trực tiếp)" },
+  { value: "mock", label: "Mock (demo)" },
+];
 
 const emptyForm = {
   slug: "",
@@ -28,6 +39,8 @@ const emptyForm = {
   baseUrl: "",
   description: "",
   accessTradeCampaignId: "",
+  affiliateProvider: "",
+  affiliateCampaignId: "",
 };
 
 export function ShopManager({ initialShops }: { initialShops: Shop[] }) {
@@ -49,6 +62,8 @@ export function ShopManager({ initialShops }: { initialShops: Shop[] }) {
       baseUrl: shop.baseUrl,
       description: shop.description,
       accessTradeCampaignId: shop.accessTradeCampaignId ?? "",
+      affiliateProvider: shop.affiliateProvider ?? "",
+      affiliateCampaignId: shop.affiliateCampaignId ?? "",
     });
   }
 
@@ -67,6 +82,8 @@ export function ShopManager({ initialShops }: { initialShops: Shop[] }) {
       ...form,
       cashbackRate: Number(form.cashbackRate),
       accessTradeCampaignId: form.accessTradeCampaignId || null,
+      affiliateProvider: form.affiliateProvider || null,
+      affiliateCampaignId: form.affiliateCampaignId || null,
     };
 
     const res = editingId
@@ -200,6 +217,32 @@ export function ShopManager({ initialShops }: { initialShops: Shop[] }) {
               placeholder="Ví dụ: 4348614231480407268 — lấy từ URL trang chiến dịch trên AccessTrade"
             />
           </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-foreground">Mạng affiliate</label>
+            <select
+              value={form.affiliateProvider}
+              onChange={(e) => setForm({ ...form, affiliateProvider: e.target.value })}
+              className="w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-foreground"
+            >
+              {providerOptions.map((p) => (
+                <option key={p.value} value={p.value}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-foreground">
+              Campaign ID mạng khác
+              <span className="ml-1 font-normal text-muted-foreground">(Rentracks…)</span>
+            </label>
+            <input
+              value={form.affiliateCampaignId}
+              onChange={(e) => setForm({ ...form, affiliateCampaignId: e.target.value })}
+              className="w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-foreground"
+              placeholder="Để trống nếu dùng AccessTrade"
+            />
+          </div>
           <div className="sm:col-span-2">
             <label className="mb-1.5 block text-sm font-medium text-foreground">Mô tả</label>
             <textarea
@@ -236,9 +279,15 @@ export function ShopManager({ initialShops }: { initialShops: Shop[] }) {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Badge tone={shop.accessTradeCampaignId ? "success" : "warning"}>
-                {shop.accessTradeCampaignId ? "Đã kết nối AT" : "Chưa có Campaign ID"}
-              </Badge>
+              {shop.affiliateProvider && shop.affiliateProvider !== "accesstrade" ? (
+                <Badge tone="success">
+                  {providerOptions.find((p) => p.value === shop.affiliateProvider)?.label ?? shop.affiliateProvider}
+                </Badge>
+              ) : (
+                <Badge tone={shop.accessTradeCampaignId ? "success" : "warning"}>
+                  {shop.accessTradeCampaignId ? "Đã kết nối AT" : "Chưa có Campaign ID"}
+                </Badge>
+              )}
               <Badge tone="success">{shop.cashbackRate}%</Badge>
               <button
                 onClick={() => startEdit(shop)}

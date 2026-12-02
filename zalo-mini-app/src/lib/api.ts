@@ -44,6 +44,44 @@ export interface MeResponse {
   payouts: { id: string; amount: number; bankName: string; status: string; statusLabel: string; createdAt: string }[];
 }
 
+/** Mirrors lib/deals.ts DealItem on the backend. */
+export interface DealItem {
+  id: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  note: string;
+  shopName: string;
+  shopEmoji: string;
+  rateFrom: number;
+  rateUpTo: number;
+  settlement: string;
+  publishedAt: string;
+  shareUrl: string;
+}
+
+export interface NotificationItem {
+  id: string;
+  kind: string;
+  title: string;
+  body: string;
+  url: string | null;
+  readAt: string | null;
+  createdAt: string;
+}
+
+/** Mirrors lib/chatbot/types.ts on the backend. */
+export interface ChatReply {
+  text: string;
+  link?: { url: string; label: string };
+  estimate?: CashbackEstimate;
+}
+
+export interface ChatResult {
+  replies: ChatReply[];
+  quickReplies: string[];
+}
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -119,6 +157,21 @@ export const api = {
   me: () => request<MeResponse>("/api/zalo/me"),
   payout: (body: { amount: number; bankName: string; bankAccountNumber: string; bankAccountName: string }) =>
     request<{ payoutRequest: { id: string; status: string } }>("/api/zalo/payout", { method: "POST", body }),
+  chat: (message: string) => request<ChatResult>("/api/zalo/chat", { method: "POST", body: { message } }),
+  deals: (cursor?: string) =>
+    request<{ items: DealItem[]; nextCursor?: string }>(
+      `/api/zalo/deals${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`,
+    ),
+  dealLink: (dealId: string) =>
+    request<{ trackedUrl: string; estimate: CashbackEstimate }>(
+      `/api/zalo/deals/${encodeURIComponent(dealId)}/link`,
+      { method: "POST" },
+    ),
+  notifications: () =>
+    request<{ items: NotificationItem[]; unread: number; zaloNotifyEnabled: boolean }>("/api/zalo/notifications"),
+  readAllNotifications: () => request<{ ok: true }>("/api/zalo/notifications", { method: "POST", body: { action: "read_all" } }),
+  setNotifyOptIn: (allowed: boolean) =>
+    request<{ ok: true }>("/api/zalo/notifications", { method: "POST", body: { action: "opt_in", allowed } }),
 };
 
 export function formatVnd(n: number) {

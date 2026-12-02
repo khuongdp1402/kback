@@ -4,12 +4,15 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getWalletSummary } from "@/lib/wallet";
 import { getMembershipStatus } from "@/lib/membership";
+import { userCashbackRate } from "@/lib/cashback-rate";
 import { formatVnd, formatDate } from "@/lib/format";
 import { Card, GoldCard, Badge } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
-import { MembershipCard } from "@/components/membership-card";
+import { Mascot } from "@/components/mascot";
 import { statusLabel, statusTone } from "@/lib/transaction-status";
 import { PasteLinkForm } from "@/components/paste-link-form";
+import { DealCard } from "@/components/deal-card";
+import { listDeals } from "@/lib/deals";
 
 export default async function DashboardPage({
   searchParams,
@@ -26,7 +29,7 @@ export default async function DashboardPage({
   const initialPasteUrl =
     typeof paste === "string" && /^https?:\/\//i.test(paste) ? paste.slice(0, 2048) : undefined;
 
-  const [wallet, membership, recentTransactions] = await Promise.all([
+  const [wallet, membership, recentTransactions, shops, deals] = await Promise.all([
     getWalletSummary(userId),
     getMembershipStatus(userId),
     prisma.transaction.findMany({
@@ -35,86 +38,118 @@ export default async function DashboardPage({
       orderBy: { createdAt: "desc" },
       take: 5,
     }),
+    prisma.shop.findMany({ orderBy: { cashbackRate: "desc" } }),
+    listDeals({ limit: 4 }),
   ]);
 
+  const firstName = session.user.name?.split(" ").pop() ?? "bạn";
+
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-foreground">
-          Chào {session.user.name?.split(" ").pop()} 👋
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Dán link mua sắm để tạo liên kết nhận hoàn tiền hoặc quản lý số dư của bạn.
-        </p>
+    <div className="space-y-6">
+      {/* Greeting */}
+      <div className="flex items-center gap-3">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-light">
+          <Mascot className="h-11 w-11" title="" />
+        </span>
+        <div>
+          <h1 className="text-xl font-bold text-foreground">Chào {firstName} 👋</h1>
+          <p className="text-sm text-muted-foreground">Hạng {membership.label} · nhận {Math.round(membership.shareRate * 100)}% hoa hồng</p>
+        </div>
       </div>
 
-      {/* Quick Link Generator */}
-      <div
-        className="rounded-2xl border border-border p-6 shadow-xs"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--brand-light) 0%, var(--surface) 60%)",
-        }}
-      >
-        <div className="mb-3 flex items-center justify-between">
-          <div>
-            <h2 className="font-semibold text-foreground text-base">Tạo liên kết hoàn tiền nhanh</h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Dán link từ Shopee, Lazada, Tiki, TikTok Shop... để nhận link tích lũy hoàn tiền ngay lập tức.
+      {/* Balance */}
+      <GoldCard className="p-5">
+        <p className="text-sm font-medium text-[#3a2a05]/80">Số dư có thể rút</p>
+        <p className="font-display tabular-nums mt-1 text-4xl font-semibold text-[#2b1e04]">
+          {formatVnd(wallet.availableBalance)}
+        </p>
+        <div className="mt-4 flex items-end justify-between gap-4">
+          <div className="text-sm">
+            <p className="text-[#3a2a05]/70">Đang chờ sàn xác nhận</p>
+            <p className="font-display tabular-nums font-semibold text-[#2b1e04]">
+              {formatVnd(wallet.pendingBalance)}
             </p>
           </div>
+          <Link
+            href="/wallet"
+            className="inline-flex h-10 items-center rounded-full bg-[#2b1e04] px-5 text-sm font-semibold text-white hover:bg-black"
+          >
+            Rút tiền
+          </Link>
         </div>
+      </GoldCard>
+
+      {/* Paste link */}
+      <Card className="p-5">
+        <h2 className="font-semibold text-foreground">Dán link, nhận hoàn tiền</h2>
+        <p className="mb-3 mt-0.5 text-xs text-muted-foreground">
+          Trong app sàn: Chia sẻ → Sao chép liên kết → dán vào đây.
+        </p>
         <PasteLinkForm initialUrl={initialPasteUrl} />
-      </div>
+      </Card>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <GoldCard className="p-6 lg:col-span-2">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-sm font-medium text-[#3a2a05]/80">Số dư khả dụng</p>
-              <p className="font-display tabular-nums mt-1 text-4xl font-semibold text-[#2b1e04] sm:text-5xl">
-                {formatVnd(wallet.availableBalance)}
-              </p>
-            </div>
-            <div className="flex gap-6 border-t border-[#3a2a05]/15 pt-4 text-sm sm:border-t-0 sm:pt-0 sm:text-right">
-              <div>
-                <p className="text-[#3a2a05]/70">Chờ xác nhận</p>
-                <p className="font-display tabular-nums font-semibold text-[#2b1e04]">
-                  {formatVnd(wallet.pendingBalance)}
-                </p>
-              </div>
-              <div>
-                <p className="text-[#3a2a05]/70">Đã rút</p>
-                <p className="font-display tabular-nums font-semibold text-[#2b1e04]">
-                  {formatVnd(wallet.paidOut)}
-                </p>
-              </div>
-            </div>
-          </div>
-        </GoldCard>
-        <MembershipCard membership={membership} />
-      </div>
-
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <LinkButton href="/shops" size="md">
-          Mua sắm & nhận hoàn tiền
-        </LinkButton>
-        <LinkButton href="/wallet" variant="secondary" size="md">
-          Rút tiền
-        </LinkButton>
-      </div>
-
+      {/* Shops */}
       <div>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-foreground">Giao dịch gần đây</h2>
+          <h2 className="text-lg font-semibold text-foreground">Mua qua sàn</h2>
+          <Link href="/shops" className="text-sm font-medium text-brand hover:underline">
+            Tất cả
+          </Link>
+        </div>
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+          {shops.map((shop) => (
+            <Link
+              key={shop.id}
+              href={`/api/affiliate/redirect/${shop.slug}`}
+              className="flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface p-3 text-center transition-shadow hover:shadow-md"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-light text-2xl">
+                {shop.logoEmoji}
+              </span>
+              <span className="text-xs font-semibold text-foreground">{shop.name}</span>
+              <span className="font-display tabular-nums text-xs font-semibold text-brand">
+                {userCashbackRate(shop.cashbackRate, membership.shareRate)}%
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Deals */}
+      {deals.items.length > 0 && (
+        <div>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-foreground">🔥 Deal hot hôm nay</h2>
+            <Link href="/deals" className="text-sm font-medium text-brand hover:underline">
+              Xem tất cả
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {deals.items.map((deal) => (
+              <DealCard key={deal.id} deal={deal} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Recent orders */}
+      <div>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-foreground">Đơn gần đây</h2>
           <Link href="/transactions" className="text-sm font-medium text-brand hover:underline">
             Xem tất cả
           </Link>
         </div>
 
         {recentTransactions.length === 0 ? (
-          <Card className="p-8 text-center text-sm text-muted-foreground">
-            Chưa có giao dịch nào. Hãy bắt đầu mua sắm để nhận hoàn tiền đầu tiên!
+          <Card className="flex flex-col items-center gap-3 p-8 text-center">
+            <Mascot className="h-16 w-16" title="" />
+            <p className="text-sm text-muted-foreground">
+              Heo đất còn trống! Dán link sản phẩm ở trên để nhận đồng hoàn tiền đầu tiên.
+            </p>
+            <LinkButton href="/shops" size="sm">
+              Chọn sàn mua sắm
+            </LinkButton>
           </Card>
         ) : (
           <Card className="divide-y divide-border overflow-hidden">
@@ -128,7 +163,7 @@ export default async function DashboardPage({
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-display tabular-nums text-sm font-semibold text-foreground">
+                  <p className="font-display tabular-nums text-sm font-semibold text-accent">
                     +{formatVnd(tx.cashbackAmount)}
                   </p>
                   <Badge tone={statusTone(tx.status)}>{statusLabel(tx.status)}</Badge>

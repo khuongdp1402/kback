@@ -11,6 +11,8 @@ const updateSchema = z.object({
   imageUrl: z.string().url().optional(),
   imageSource: z.enum(["UPLOADED", "AI_GENERATED"]).optional(),
   sourceUrl: z.string().url().optional(),
+  onFeed: z.boolean().optional(),
+  feedNote: z.string().trim().max(80).optional(),
 });
 
 export async function PATCH(
@@ -29,12 +31,29 @@ export async function PATCH(
     );
   }
 
-  let product = await prisma.product.update({ where: { id: productId }, data: parsed.data });
+  const current = await prisma.product.findUnique({
+    where: { id: productId },
+    select: { sourceUrl: true, shopId: true, feedPublishedAt: true },
+  });
+  if (!current) return NextResponse.json({ error: "Không tìm thấy sản phẩm" }, { status: 404 });
 
-  // Re-derive the deep link (new Click) if the source URL or shop changed, since the tracked
-  // destination is derived data — see lib/create-product-affiliate-link.ts for why this keeps
-  // the old Click around instead of overwriting it.
-  if (parsed.data.sourceUrl || parsed.data.shopId) {
+  const { onFeed, ...fields } = parsed.data;
+  // Keep the original publish time when an already-published deal is just edited.
+  const feedPublishedAt =
+    onFeed === undefined ? undefined : onFeed ? (current.feedPublishedAt ?? new Date()) : null;
+
+  let product = await prisma.product.update({
+    where: { id: productId },
+    data: { ...fields, feedPublishedAt },
+  });
+
+  // Re-derive the deep link (new Click) only if the source URL or shop actually changed, since
+  // the tracked destination is derived data — see lib/create-product-affiliate-link.ts for why
+  // this keeps the old Click around instead of overwriting it.
+  if (
+    (fields.sourceUrl && fields.sourceUrl !== current.sourceUrl) ||
+    (fields.shopId && fields.shopId !== current.shopId)
+  ) {
     const linkResult = await createProductAffiliateLink(productId, session.user.id);
     if (linkResult.ok) {
       product = await prisma.product.findUniqueOrThrow({ where: { id: productId } });

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getAffiliateProvider } from "@/lib/affiliate";
-import { getMembershipStatus } from "@/lib/membership";
+import { recordConversion } from "@/lib/affiliate/record-conversion";
 
 const bodySchema = z.object({
   subId: z.string().min(1),
@@ -43,37 +43,26 @@ export async function POST(request: Request) {
   }
 
   const existing = await prisma.transaction.findUnique({ where: { clickId: click.id } });
-  if (existing) {
-    if (parsed.data.confirmNow && existing.status === "PENDING") {
-      const updated = await prisma.transaction.update({
-        where: { id: existing.id },
-        data: { status: "CONFIRMED", confirmedAt: new Date() },
-      });
-      return NextResponse.json({ transaction: updated });
-    }
+  if (existing && !(parsed.data.confirmNow && existing.status === "PENDING")) {
     return NextResponse.json({ transaction: existing });
   }
 
-  const orderAmount = Math.round((200_000 + Math.random() * 1_800_000) / 1000) * 1000;
-  const baseCashbackAmount = Math.round(((orderAmount * click.shop.cashbackRate) / 100) * 100) / 100;
-  const membership = await getMembershipStatus(click.userId);
-  const cashbackAmount = Math.round(baseCashbackAmount * membership.shareRate * 100) / 100;
-  const status = parsed.data.confirmNow ? "CONFIRMED" : "PENDING";
-
-  const transaction = await prisma.transaction.create({
-    data: {
-      userId: click.userId,
-      shopId: click.shopId,
-      clickId: click.id,
-      orderAmount,
-      baseCashbackAmount,
-      cashbackAmount,
-      memberTier: membership.tier,
-      status,
-      externalOrderId: `MOCK-${click.trackingId.slice(0, 8).toUpperCase()}`,
-      confirmedAt: status === "CONFIRMED" ? new Date() : null,
-    },
+  // Goes through the same recordConversion as real postbacks, so the demo also exercises the
+  // "Đã ghi nhận đơn" / "Tiền hoàn đã về ví" notifications.
+  const orderAmount = existing?.orderAmount ?? Math.round((200_000 + Math.random() * 1_800_000) / 1000) * 1000;
+  const commissionAmount =
+    existing?.baseCashbackAmount ?? Math.round(((orderAmount * click.shop.cashbackRate) / 100) * 100) / 100;
+  const result = await recordConversion({
+    subId: click.trackingId,
+    externalOrderId: `MOCK-${click.trackingId.slice(0, 8).toUpperCase()}`,
+    orderAmount,
+    commissionAmount,
+    status: parsed.data.confirmNow ? "CONFIRMED" : "PENDING",
   });
+  if (!result.ok) {
+    return NextResponse.json({ error: "Không ghi nhận được đơn mô phỏng" }, { status: 400 });
+  }
 
-  return NextResponse.json({ transaction }, { status: 201 });
+  const transaction = await prisma.transaction.findUnique({ where: { id: result.transactionId } });
+  return NextResponse.json({ transaction }, { status: existing ? 200 : 201 });
 }

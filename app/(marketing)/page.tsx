@@ -1,5 +1,6 @@
 import { LinkButton } from "@/components/ui/button";
-import { Card, GoldCard } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import { Mascot } from "@/components/mascot";
 import { PasteLinkForm } from "@/components/paste-link-form";
 import { prisma } from "@/lib/prisma";
 import { formatVnd } from "@/lib/format";
@@ -24,25 +25,11 @@ const steps = [
   },
 ];
 
-const promises = [
-  {
-    title: "Con số thật, không phải “lên tới”",
-    description:
-      "Tỷ lệ hiển thị là mức bạn thực nhận ở hạng hiện tại — không phải hoa hồng sàn trả cho KBack.",
-  },
-  {
-    title: "Nói trước thời gian chờ",
-    description:
-      "Sàn cần 30–60 ngày để hết hạn đổi trả và đối soát. Chúng tôi ghi rõ thời gian dự kiến cho từng sàn.",
-  },
-  {
-    title: "Theo dõi từng đơn",
-    description:
-      "Mỗi đơn hiện rõ trạng thái chờ xác nhận / đã xác nhận / bị huỷ, kèm số tiền hoàn tương ứng.",
-  },
-];
-
 const faqs = [
+  {
+    q: "Tỷ lệ hoàn hiển thị có phải con số thật?",
+    a: "Có. Tỷ lệ KBack hiển thị là mức bạn thực nhận ở hạng hiện tại — không phải “lên tới”, cũng không phải hoa hồng sàn trả cho KBack. Mỗi đơn hiện rõ trạng thái chờ xác nhận / đã xác nhận / bị huỷ kèm số tiền tương ứng.",
+  },
   {
     q: "KBack hoạt động như thế nào?",
     a: `Khi bạn mua sắm qua liên kết của KBack, sàn TMĐT trả một khoản hoa hồng affiliate cho chúng tôi. Bạn nhận ${Math.round(TIERS[0].shareRate * 100)}%–${Math.round(TIERS[TIERS.length - 1].shareRate * 100)}% khoản đó (tuỳ hạng thành viên) dưới dạng hoàn tiền — ví dụ sàn trả 10% thì bạn nhận ít nhất ${Math.round(TIERS[0].shareRate * 10)}%.`,
@@ -140,28 +127,28 @@ export default async function LandingPage() {
             </p>
           </div>
 
-          {/* Hero visual — clearly labelled as an illustration computed from real rates */}
+          {/* Hero visual — Bé Heo mascot + an illustration computed from real rates */}
           {exampleShop && (
             <div className="mx-auto w-full max-w-sm lg:mx-0">
-              <GoldCard className="p-7">
-                <p className="text-sm font-medium text-[#3a2a05]/80">
-                  Ví dụ: đơn {exampleShop.name} {formatVnd(EXAMPLE_ORDER)}
-                </p>
-                <p className="font-display tabular-nums mt-2 text-4xl font-semibold text-[#2b1e04]">
-                  +{formatVnd(exampleCashback)}
-                </p>
-                <div className="mt-6 flex items-center justify-between border-t border-[#3a2a05]/15 pt-4 text-sm text-[#3a2a05]/80">
-                  <span>Hạng Thành viên</span>
-                  <span className="font-display tabular-nums font-semibold">{exampleRate}%</span>
-                </div>
-              </GoldCard>
-              <Card className="-mt-6 ml-6 w-56 p-4">
-                <p className="text-xs text-muted-foreground">Thời gian về ví</p>
-                <p className="font-display mt-1 text-lg font-semibold text-accent">30–60 ngày</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">Sau khi sàn xác nhận đơn</p>
-              </Card>
+              <div className="relative flex aspect-square items-center justify-center rounded-[3rem] bg-brand-light">
+                <Mascot className="h-3/4 w-3/4 drop-shadow-[0_18px_30px_rgba(214,51,108,0.25)]" />
+                <Card className="absolute -left-2 top-8 p-3 sm:-left-6">
+                  <p className="text-xs text-muted-foreground">
+                    Đơn {exampleShop.name} {formatVnd(EXAMPLE_ORDER)}
+                  </p>
+                  <p className="font-display tabular-nums text-lg font-semibold text-accent">
+                    +{formatVnd(exampleCashback)}
+                  </p>
+                </Card>
+                <Card className="absolute -right-2 bottom-10 p-3 sm:-right-6">
+                  <p className="text-xs text-muted-foreground">Bạn nhận</p>
+                  <p className="font-display tabular-nums text-lg font-semibold text-brand">
+                    {exampleRate}%
+                  </p>
+                </Card>
+              </div>
               <p className="mt-3 text-center text-xs text-muted-foreground">
-                Minh hoạ tính theo tỷ lệ hiện tại, số thực tế phụ thuộc giá trị và loại sản phẩm.
+                Minh hoạ theo tỷ lệ hạng Thành viên hiện tại; số thực tế tuỳ giá trị và loại sản phẩm.
               </p>
             </div>
           )}
@@ -214,24 +201,6 @@ export default async function LandingPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Transparency promises (replaces placeholder testimonials until there are real ones) */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-center text-2xl font-bold text-foreground sm:text-3xl">
-          Cam kết minh bạch của KBack
-        </h2>
-        <p className="mx-auto mt-3 max-w-lg text-center text-muted-foreground">
-          KBack đang trong giai đoạn thử nghiệm. Đây là những điều chúng tôi cam kết với bạn.
-        </p>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {promises.map((p) => (
-            <Card key={p.title} className="p-6">
-              <p className="font-semibold text-foreground">{p.title}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
-            </Card>
-          ))}
         </div>
       </section>
 

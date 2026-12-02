@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { getAffiliateProvider } from "@/lib/affiliate";
+import { getProviderForShop } from "@/lib/affiliate";
 
 export async function GET(
   request: Request,
@@ -21,15 +21,11 @@ export async function GET(
   }
 
   const trackingId = randomUUID();
-  const provider = getAffiliateProvider();
+  const { provider, campaignId } = getProviderForShop(shop);
 
   let trackedUrl: string;
   try {
-    const result = await provider.createDeepLink({
-      targetUrl: shop.baseUrl,
-      subId: trackingId,
-      campaignId: shop.accessTradeCampaignId ?? undefined,
-    });
+    const result = await provider.createDeepLink({ targetUrl: shop.baseUrl, subId: trackingId, campaignId });
     trackedUrl = result.trackedUrl;
   } catch (err) {
     console.error(`[affiliate redirect] createDeepLink failed for ${shop.slug}:`, err);
@@ -45,6 +41,7 @@ export async function GET(
       shopId: shop.id,
       trackingId,
       targetUrl: shop.baseUrl,
+      provider: provider.name,
     },
   });
 

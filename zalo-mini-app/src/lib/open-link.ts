@@ -1,4 +1,40 @@
-import { openOutApp, openWebview } from "zmp-sdk/apis";
+import { followOA, openOutApp, openPostFeed, openWebview, requestSendNotification } from "zmp-sdk/apis";
+
+/**
+ * Shares a deal PAGE to the user's Zalo Nhật ký (timeline). Never share an affiliate link:
+ * friends who open the page get their own cashback link. Falls back to copying the URL.
+ */
+export async function shareDealToZalo(deal: { shareUrl: string; name: string; imageUrl: string; note: string }) {
+  try {
+    await openPostFeed({
+      type: "link",
+      data: {
+        link: deal.shareUrl,
+        title: deal.name,
+        thumb: deal.imageUrl,
+        description: deal.note || "Mua qua KBack được hoàn tiền",
+      },
+    });
+    return "shared" as const;
+  } catch {
+    return (await copyText(deal.shareUrl)) ? ("copied" as const) : ("failed" as const);
+  }
+}
+
+/**
+ * Asks Zalo for permission to send this user notifications via the Mini App's OA.
+ * Returns true when accepted. Outside Zalo (browser dev) it always fails → false.
+ */
+export async function askNotificationPermission(): Promise<boolean> {
+  try {
+    await requestSendNotification();
+    const oaId = import.meta.env.VITE_ZALO_OA_ID;
+    if (oaId) await followOA({ id: oaId }).catch(() => undefined);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Opens the tracked affiliate link. Inside Zalo we use the documented openWebview (full screen);

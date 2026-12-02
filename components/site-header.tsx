@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { LinkButton } from "@/components/ui/button";
 import { auth } from "@/lib/auth";
@@ -10,17 +11,23 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Logo />
         <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
-          <a href="#how-it-works" className="hover:text-foreground">
+          <Link href="/deals" className="font-semibold text-brand hover:text-brand-dark">
+            🔥 Deal hot
+          </Link>
+          <Link href="/#how-it-works" className="hover:text-foreground">
             Cách hoạt động
-          </a>
-          <a href="#shops" className="hover:text-foreground">
+          </Link>
+          <Link href="/#shops" className="hover:text-foreground">
             Đối tác
-          </a>
-          <a href="#faq" className="hover:text-foreground">
+          </Link>
+          <Link href="/#faq" className="hover:text-foreground">
             Câu hỏi thường gặp
-          </a>
+          </Link>
         </nav>
         <div className="flex items-center gap-2">
+          <Link href="/deals" className="text-sm font-semibold text-brand md:hidden">
+            🔥 Deal
+          </Link>
           {session?.user ? (
             <LinkButton href="/dashboard" size="sm">
               Vào trang cá nhân

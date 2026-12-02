@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireAdminSession } from "@/lib/require-admin";
+import { PROVIDER_KINDS } from "@/lib/affiliate";
 
 const shopSchema = z.object({
   slug: z.string().min(1),
@@ -12,6 +13,8 @@ const shopSchema = z.object({
   baseUrl: z.string().url(),
   description: z.string().default(""),
   accessTradeCampaignId: z.string().nullable().optional(),
+  affiliateProvider: z.enum(PROVIDER_KINDS).nullable().optional(),
+  affiliateCampaignId: z.string().nullable().optional(),
 });
 
 export async function GET() {

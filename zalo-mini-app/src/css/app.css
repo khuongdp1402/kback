@@ -1,13 +1,15 @@
-/* KBack Zalo Mini App — colors match the web app's tokens (gold brand, warm background). */
+/* KBack Zalo Mini App — colors match the web app's tokens (piggy pink brand, gold wallet card). */
 :root {
-  --kb-brand: #a97318;
-  --kb-brand-dark: #8a5d12;
-  --kb-brand-light: #f6ecd8;
+  --kb-brand: #d6336c;
+  --kb-brand-dark: #a61e4d;
+  --kb-brand-light: #ffe3ec;
   --kb-accent: #1f8a5b;
-  --kb-bg: #fbf8f2;
+  --kb-bg: #fff8fa;
   --kb-surface: #ffffff;
-  --kb-muted: #6b6457;
-  --kb-border: #ece4d4;
+  --kb-muted: #6b5a61;
+  --kb-border: #f3dde5;
+  /* Tint zmp-ui primary buttons/nav with the brand color. */
+  --zmp-primary-color: var(--kb-brand);
 }
 
 body {
@@ -62,7 +64,7 @@ body {
 
 .kb-estimate {
   background: linear-gradient(135deg, var(--kb-brand-light) 0%, var(--kb-surface) 70%);
-  border-color: #e3cf9f;
+  border-color: #f7c1d3;
 }
 
 .kb-actions {
@@ -175,4 +177,224 @@ body {
 
 .kb-mt8 {
   margin-top: 8px;
+}
+
+.kb-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kb-mascot-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--kb-brand-light);
+}
+
+/* Deal hot */
+.kb-deal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kb-deal {
+  background: var(--kb-surface);
+  border: 1px solid var(--kb-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.kb-deal-img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--kb-brand-light);
+}
+
+.kb-deal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kb-deal-shop {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.kb-deal-body {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.kb-deal-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--kb-brand);
+}
+
+.kb-deal-name {
+  font-size: 13px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kb-deal-rate {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.kb-deal-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+/* Notifications */
+.kb-notify-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--kb-border);
+}
+
+.kb-notify-item:last-child {
+  border-bottom: none;
+}
+
+.kb-notify-unread {
+  border-left: 3px solid var(--kb-brand);
+  padding-left: 8px;
+}
+
+/* Chat ("Hỏi Bé Heo") */
+.kb-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--kb-bg);
+}
+
+.kb-chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kb-msg {
+  max-width: 85%;
+  padding: 10px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.kb-msg-bot {
+  align-self: flex-start;
+  background: var(--kb-surface);
+  border: 1px solid var(--kb-border);
+  border-bottom-left-radius: 4px;
+}
+
+.kb-msg-user {
+  align-self: flex-end;
+  background: var(--kb-brand);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.kb-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.kb-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 16px 8px;
+}
+
+.kb-chip {
+  flex-shrink: 0;
+  border: 1px solid var(--kb-border);
+  background: var(--kb-surface);
+  color: var(--kb-brand-dark);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.kb-chat-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px calc(72px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--kb-border);
+  background: var(--kb-surface);
+}
+
+.kb-chat-input input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--kb-border);
+  padding: 0 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+.kb-chat-input input:focus {
+  border-color: var(--kb-brand);
+}
+
+.kb-send {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--kb-brand);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.kb-send:disabled {
+  opacity: 0.5;
+}
+
+.kb-msg-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: none;
+  background: var(--kb-brand-light);
+  color: var(--kb-brand-dark);
+  font-weight: 600;
+  font-size: 13px;
 }

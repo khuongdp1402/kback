@@ -13,7 +13,8 @@
     "db:migrate": "prisma migrate deploy",
     "db:setup": "prisma migrate deploy && tsx prisma/seed.ts",
     "docker:up": "docker compose up -d --build",
-    "assemble-worker": "tsx scripts/assemble-worker.ts"
+    "assemble-worker": "tsx scripts/assemble-worker.ts",
+    "shopee:check": "tsx --env-file=.env scripts/shopee-check.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",

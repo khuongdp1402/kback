@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  /* Warm neutral base — paper/parchment feel, not stark white */
-  --background: #fbf8f2;
-  --foreground: #1e1a10;
+  /* Soft warm base — light, friendly, lets the piggy-pink brand pop */
+  --background: #fff8fa;
+  --foreground: #24161c;
   --surface: #ffffff;
-  --surface-muted: #f4eee0;
-  --border: #e9e0cb;
-  --muted-foreground: #766e59;
+  --surface-muted: #fbeef2;
+  --border: #f3dde4;
+  --muted-foreground: #7a6870;
 
-  /* Gold/brass — primary brand */
-  --brand: #a97318;
-  --brand-dark: #7c5410;
-  --brand-light: #fbf0d9;
+  /* Piggy pink — primary brand (Bé Heo mascot). #d6336c on white ≈ 4.6:1 contrast */
+  --brand: #d6336c;
+  --brand-dark: #a61e4d;
+  --brand-light: #ffe3ec;
 
   /* Deep emerald — trust/money accent */
   --accent: #0e7a53;
@@ -56,16 +56,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --background: #131009;
-    --foreground: #f6f1e3;
-    --surface: #1c170e;
-    --surface-muted: #241d12;
-    --border: #362b19;
-    --muted-foreground: #b0a488;
+    --background: #150d11;
+    --foreground: #f8eef2;
+    --surface: #1f1419;
+    --surface-muted: #2a1b22;
+    --border: #3d2832;
+    --muted-foreground: #bba5af;
 
-    --brand: #e7b74e;
-    --brand-dark: #cf9a2e;
-    --brand-light: #2c2210;
+    --brand: #ff8fb1;
+    --brand-dark: #f06595;
+    --brand-light: #3a1522;
 
     --accent: #35d19a;
     --accent-dark: #1ba677;
@@ -81,16 +81,16 @@
 }
 
 :root[data-theme="dark"] {
-  --background: #131009;
-  --foreground: #f6f1e3;
-  --surface: #1c170e;
-  --surface-muted: #241d12;
-  --border: #362b19;
-  --muted-foreground: #b0a488;
+  --background: #150d11;
+  --foreground: #f8eef2;
+  --surface: #1f1419;
+  --surface-muted: #2a1b22;
+  --border: #3d2832;
+  --muted-foreground: #bba5af;
 
-  --brand: #e7b74e;
-  --brand-dark: #cf9a2e;
-  --brand-light: #2c2210;
+  --brand: #ff8fb1;
+  --brand-dark: #f06595;
+  --brand-light: #3a1522;
 
   --accent: #35d19a;
   --accent-dark: #1ba677;

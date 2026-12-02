@@ -3,6 +3,7 @@ import { Box, Button, Input, Page, Text, useSnackbar } from "zmp-ui";
 import { api, ApiError, type CashbackEstimate } from "../lib/api";
 import { copyText, openInBrowser, openTrackedLink, readClipboardUrl } from "../lib/open-link";
 import { EstimateCard } from "../components/estimate-card";
+import { Mascot } from "../components/mascot";
 
 const STEPS = [
   "Trong Shopee/Lazada/Tiki/TikTok Shop, bấm Chia sẻ → Sao chép liên kết sản phẩm.",
@@ -53,13 +54,18 @@ export default function HomePage() {
 
   return (
     <Page className="kb-page">
-      <Box className="kb-hero">
-        <Text.Title size="large" className="kb-hero-title">
-          Dán link, biết ngay được hoàn bao nhiêu
-        </Text.Title>
-        <Text size="small" className="kb-hero-sub">
-          Shopee · Lazada · Tiki · TikTok Shop · ShopeeFood — giá không đổi, không tốn phí.
-        </Text>
+      <Box className="kb-hero kb-hero-row">
+        <span className="kb-mascot-badge">
+          <Mascot size={52} title="" />
+        </span>
+        <Box>
+          <Text.Title size="large" className="kb-hero-title">
+            Dán link, biết ngay được hoàn bao nhiêu
+          </Text.Title>
+          <Text size="small" className="kb-hero-sub">
+            Shopee · Lazada · Tiki · TikTok Shop · ShopeeFood — giá không đổi.
+          </Text>
+        </Box>
       </Box>
 
       <Box className="kb-card">
