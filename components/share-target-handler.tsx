@@ -76,7 +76,7 @@ export function ShareTargetHandler({ sharedUrl }: { sharedUrl: string | null }) 
       {error && (
         <div className="mt-5 space-y-3">
           <p className="text-sm text-red-600">{error}</p>
-          <Link href="/dashboard" className="inline-block text-sm font-medium text-brand hover:underline">
+          <Link href="/dashboard" className="inline-block text-sm font-medium text-brand-text hover:underline">
             Thử dán link thủ công tại trang chính
           </Link>
         </div>

@@ -116,3 +116,31 @@ test("byShop sorted desc and excludes cancelled amounts", () => {
     { shopId: "a", name: "A", amount: 15 },
   ]);
 });
+
+test("previous range covers the same elapsed span as the current period", () => {
+  // 5 Dec 2026 10:00 VN (Saturday) = 03:00Z
+  const now = new Date("2026-12-05T03:00:00Z");
+  const m = periodRange("month", now);
+  assert.equal(m.prevFrom?.toISOString(), "2026-10-31T17:00:00.000Z"); // 1 Nov 00:00 VN
+  assert.equal(m.prevTo?.toISOString(), "2026-11-05T03:00:00.000Z"); // 5 Nov 10:00 VN
+
+  const d = periodRange("day", now);
+  assert.equal(d.prevFrom?.toISOString(), "2026-12-03T17:00:00.000Z"); // 4 Dec 00:00 VN
+  assert.equal(d.prevTo?.toISOString(), "2026-12-04T03:00:00.000Z"); // 4 Dec 10:00 VN
+
+  const w = periodRange("week", now); // Mon 30 Nov .. now = 5d10h
+  assert.equal(w.prevFrom?.toISOString(), "2026-11-22T17:00:00.000Z"); // Mon 23 Nov 00:00 VN
+  assert.equal(w.prevTo?.toISOString(), "2026-11-28T03:00:00.000Z"); // Sat 28 Nov 10:00 VN
+
+  const y = periodRange("year", now);
+  assert.equal(y.prevFrom?.toISOString(), "2024-12-31T17:00:00.000Z");
+  assert.equal(y.prevTo?.toISOString(), "2025-12-05T03:00:00.000Z"); // 5 Dec 2025 10:00 VN
+});
+
+test("previous range is clamped to the previous period end", () => {
+  // 31 Mar 2027 10:00 VN: Feb has only 28 days
+  const now = new Date("2027-03-31T03:00:00Z");
+  const m = periodRange("month", now);
+  assert.equal(m.prevFrom?.toISOString(), "2027-01-31T17:00:00.000Z"); // 1 Feb 00:00 VN
+  assert.equal(m.prevTo?.toISOString(), "2027-02-28T17:00:00.000Z"); // 1 Mar 00:00 VN
+});

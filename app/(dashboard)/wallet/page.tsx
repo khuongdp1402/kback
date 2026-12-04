@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { getWalletSummary } from "@/lib/wallet";
 import { getMembershipStatus } from "@/lib/membership";
 import { formatVnd, formatDate } from "@/lib/format";
+import Link from "next/link";
+import { SignOutButton } from "@/components/sign-out-button";
 import { Card, GoldCard, Badge } from "@/components/ui/card";
 import { PayoutForm } from "@/components/payout-form";
 import { MembershipCard } from "@/components/membership-card";
@@ -96,6 +98,36 @@ export default async function WalletPage() {
           )}
         </div>
       </div>
+
+      {/* Visible only in the native app shell, where the dashboard chrome is hidden. */}
+      <section className="app-only space-y-4">
+        <Card className="divide-y divide-border overflow-hidden">
+          {[
+            { href: "/notifications", label: "Thông báo" },
+            { href: "/transactions", label: "Đơn hàng" },
+            { href: "/telegram", label: "Telegram Bot" },
+          ].map((l) => (
+            <Link key={l.href} href={l.href} className="block px-4 py-3 text-sm font-medium text-foreground">
+              {l.label}
+            </Link>
+          ))}
+          <div className="px-4 py-3">
+            <SignOutButton />
+          </div>
+        </Card>
+        <div className="space-y-2 text-xs leading-relaxed text-muted-foreground">
+          <p>
+            KBack nhận hoa hồng tiếp thị liên kết khi bạn mua qua liên kết của chúng tôi và chia lại
+            một phần cho bạn. KBack không phải đối tác chính thức của Shopee, Lazada, Tiki, TikTok
+            Shop; tên thương hiệu thuộc về chủ sở hữu. Tiền hoàn chỉ được ghi nhận khi sàn xác nhận
+            đơn hợp lệ.
+          </p>
+          <p className="flex gap-4">
+            <Link href="/dieu-khoan" className="underline">Điều khoản sử dụng</Link>
+            <Link href="/chinh-sach-bao-mat" className="underline">Chính sách bảo mật</Link>
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

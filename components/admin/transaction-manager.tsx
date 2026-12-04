@@ -73,7 +73,7 @@ export function TransactionManager({ initialTransactions }: { initialTransaction
                 </td>
                 <td className="px-4 py-3 text-muted-foreground">{formatDate(tx.createdAt)}</td>
                 <td className="px-4 py-3 text-foreground">{formatVnd(tx.orderAmount)}</td>
-                <td className="px-4 py-3 font-medium text-brand">{formatVnd(tx.cashbackAmount)}</td>
+                <td className="px-4 py-3 font-medium text-money">{formatVnd(tx.cashbackAmount)}</td>
                 <td className="px-4 py-3">
                   <Badge tone={statusTone(tx.status)}>{statusLabel(tx.status)}</Badge>
                 </td>

@@ -57,6 +57,19 @@ export function periodRange(
   now: Date,
   firstTxAt?: Date,
 ): { from: Date; to: Date; prevFrom?: Date; prevTo?: Date } {
+  const r = rawPeriodRange(period, now, firstTxAt);
+  if (!r.prevFrom || !r.prevTo) return r;
+  // Compare like with like: previous period only up to the same elapsed span, clamped to its end.
+  const elapsed = Math.min(now.getTime(), r.to.getTime()) - r.from.getTime();
+  const prevTo = new Date(Math.min(r.prevFrom.getTime() + elapsed, r.prevTo.getTime()));
+  return { ...r, prevTo };
+}
+
+function rawPeriodRange(
+  period: StatsPeriod,
+  now: Date,
+  firstTxAt?: Date,
+): { from: Date; to: Date; prevFrom?: Date; prevTo?: Date } {
   const n = vn(now);
   const y = n.getUTCFullYear();
   const m = n.getUTCMonth();

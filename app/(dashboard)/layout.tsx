@@ -38,7 +38,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           {session.user.role === "ADMIN" && (
             <Link
               href="/admin"
-              className="mt-2 inline-block text-sm font-medium text-brand hover:underline"
+              className="mt-2 inline-block text-sm font-medium text-brand-text hover:underline"
             >
               Trang quản trị
             </Link>

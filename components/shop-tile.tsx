@@ -11,7 +11,7 @@ export function ShopTile({ name, size = "md" }: { name: string; size?: keyof typ
   return (
     <span
       aria-hidden
-      className={`flex shrink-0 items-center justify-center bg-brand-light font-bold text-brand ${SIZES[size]}`}
+      className={`flex shrink-0 items-center justify-center bg-brand-light font-bold text-brand-text ${SIZES[size]}`}
     >
       {shopInitial(name)}
     </span>

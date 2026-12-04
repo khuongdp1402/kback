@@ -233,7 +233,7 @@ export function VideoGenerator({
                 <a
                   href={video.finalVideoUrl}
                   download
-                  className="text-sm font-medium text-brand hover:underline"
+                  className="text-sm font-medium text-brand-text hover:underline"
                 >
                   Tải video về
                 </a>

@@ -291,7 +291,7 @@ export function ShopManager({ initialShops }: { initialShops: Shop[] }) {
               <Badge tone="success">{shop.cashbackRate}%</Badge>
               <button
                 onClick={() => startEdit(shop)}
-                className="text-sm font-medium text-brand hover:underline"
+                className="text-sm font-medium text-brand-text hover:underline"
               >
                 Sửa
               </button>

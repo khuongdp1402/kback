@@ -28,7 +28,7 @@ export default async function RegisterPage({
       </div>
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Đã có tài khoản?{" "}
-        <Link href="/login" className="font-medium text-brand hover:underline">
+        <Link href="/login" className="font-medium text-brand-text hover:underline">
           Đăng nhập
         </Link>
       </p>

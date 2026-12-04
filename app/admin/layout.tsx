@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="flex min-h-screen flex-1 flex-col bg-background md:flex-row">
       <aside className="hidden w-64 shrink-0 border-r border-border bg-surface p-4 md:flex md:flex-col">
         <Logo className="px-2 py-2" />
-        <p className="mt-1 px-2 text-xs font-medium text-brand">Quản trị</p>
+        <p className="mt-1 px-2 text-xs font-medium text-brand-text">Quản trị</p>
         <div className="mt-6 flex-1">
           <AdminSidebarNav />
         </div>
@@ -28,7 +28,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <header className="flex items-center justify-between border-b border-border bg-surface px-4 py-3 md:hidden">
         <div>
           <Logo />
-          <p className="text-xs font-medium text-brand">Quản trị</p>
+          <p className="text-xs font-medium text-brand-text">Quản trị</p>
         </div>
         <SignOutButton />
       </header>

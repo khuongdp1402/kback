@@ -12,7 +12,7 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Logo />
         <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
-          <Link href="/deals" className="font-semibold text-brand hover:text-brand-dark">
+          <Link href="/deals" className="font-semibold text-brand-text hover:text-brand-text">
             🔥 Deal hot
           </Link>
           <Link href="/#how-it-works" className="hover:text-foreground">
@@ -27,7 +27,7 @@ export async function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/deals" className="text-sm font-semibold text-brand md:hidden">
+          <Link href="/deals" className="text-sm font-semibold text-brand-text md:hidden">
             🔥 Deal
           </Link>
           {session?.user ? (

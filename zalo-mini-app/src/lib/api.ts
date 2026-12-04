@@ -201,3 +201,9 @@ export const api = {
 export function formatVnd(n: number) {
   return `${Math.round(n).toLocaleString("vi-VN")}₫`;
 }
+
+/** First letter of a shop name for letter tiles; falls back to "K". */
+export function initialOf(name: string | null | undefined): string {
+  const c = name?.trim().charAt(0);
+  return c ? c.toUpperCase() : "K";
+}

@@ -71,7 +71,7 @@ export default async function ShopsPage({
                 <ShopTile name={shop.name} size="lg" />
                 <div>
                   <p className="font-semibold text-foreground">{shop.name}</p>
-                  <p className="font-display tabular-nums text-sm font-medium text-brand">
+                  <p className="font-display tabular-nums text-sm font-medium text-money">
                     Bạn được hoàn {rate}%
                   </p>
                 </div>

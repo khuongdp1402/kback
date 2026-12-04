@@ -109,7 +109,7 @@ export default async function DashboardPage({
       <div>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg font-semibold text-foreground">Mua qua sàn</h2>
-          <Link href="/shops" className="text-sm font-medium text-brand hover:underline">
+          <Link href="/shops" className="text-sm font-medium text-brand-text hover:underline">
             Tất cả
           </Link>
         </div>
@@ -122,7 +122,7 @@ export default async function DashboardPage({
             >
               <ShopTile name={shop.name} size="lg" />
               <span className="text-xs font-semibold text-foreground">{shop.name}</span>
-              <span className="font-display tabular-nums text-xs font-semibold text-brand">
+              <span className="font-display tabular-nums text-xs font-semibold text-money">
                 {userCashbackRate(shop.cashbackRate, membership.shareRate)}%
               </span>
             </Link>
@@ -135,7 +135,7 @@ export default async function DashboardPage({
         <div>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg font-semibold text-foreground">🔥 Deal hot hôm nay</h2>
-            <Link href="/deals" className="text-sm font-medium text-brand hover:underline">
+            <Link href="/deals" className="text-sm font-medium text-brand-text hover:underline">
               Xem tất cả
             </Link>
           </div>
@@ -151,7 +151,7 @@ export default async function DashboardPage({
       <div>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg font-semibold text-foreground">Đơn gần đây</h2>
-          <Link href="/transactions" className="text-sm font-medium text-brand hover:underline">
+          <Link href="/transactions" className="text-sm font-medium text-brand-text hover:underline">
             Xem tất cả
           </Link>
         </div>

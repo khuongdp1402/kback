@@ -18,7 +18,7 @@ export function DealCard({ deal, priority = false }: { deal: DealItem; priority?
         </span>
       </Link>
       <div className="flex flex-1 flex-col gap-1.5 p-3">
-        {deal.note && <p className="text-xs font-semibold text-brand">{deal.note}</p>}
+        {deal.note && <p className="text-xs font-semibold text-brand-text">{deal.note}</p>}
         <Link href={`/deals/${deal.id}`} className="line-clamp-2 text-sm font-medium text-foreground hover:underline">
           {deal.name}
         </Link>

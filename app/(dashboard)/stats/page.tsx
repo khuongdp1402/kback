@@ -19,10 +19,10 @@ const PERIOD_LABEL: Record<StatsPeriod, string> = {
   all: "từ khi tham gia",
 };
 const PREV_LABEL: Partial<Record<StatsPeriod, string>> = {
-  day: "hôm qua",
-  week: "tuần trước",
-  month: "tháng trước",
-  year: "năm trước",
+  day: "cùng kỳ hôm qua",
+  week: "cùng kỳ tuần trước",
+  month: "cùng kỳ tháng trước",
+  year: "cùng kỳ năm trước",
 };
 const UNIT_LABEL: Record<StatsPeriod, string> = {
   day: "giờ",

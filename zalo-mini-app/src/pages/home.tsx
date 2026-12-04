@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Button, Input, Page, Text, useSnackbar } from "zmp-ui";
-import { api, ApiError, formatVnd, type CashbackEstimate, type MeResponse } from "../lib/api";
+import { api, ApiError, formatVnd, initialOf, type CashbackEstimate, type MeResponse } from "../lib/api";
 import { copyText, openInBrowser, openTrackedLink, readClipboardUrl } from "../lib/open-link";
 import { EstimateCard } from "../components/estimate-card";
 
@@ -142,7 +142,7 @@ export default function HomePage() {
           <div className="kb-shop-grid">
             {shops.map((s) => (
               <button key={s.name} type="button" className="kb-shop-tile" onClick={() => navigate("/deals")}>
-                <span className="kb-letter kb-letter-sm">{s.name.charAt(0).toUpperCase()}</span>
+                <span className="kb-letter kb-letter-sm">{initialOf(s.name)}</span>
                 <span>{s.name}</span>
                 <span className="kb-money" style={{ fontSize: 11 }}>
                   Hoàn {s.rate}%

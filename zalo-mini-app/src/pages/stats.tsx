@@ -11,10 +11,10 @@ const TABS: { key: StatsPeriod; label: string }[] = [
 ];
 
 const META: Record<StatsPeriod, { label: string; unit: string; vs: string }> = {
-  day: { label: "hôm nay", unit: "giờ", vs: "so với hôm qua" },
-  week: { label: "tuần này", unit: "ngày", vs: "so với tuần trước" },
-  month: { label: "tháng này", unit: "tuần", vs: "so với tháng trước" },
-  year: { label: "năm nay", unit: "tháng", vs: "so với năm trước" },
+  day: { label: "hôm nay", unit: "giờ", vs: "so với cùng kỳ hôm qua" },
+  week: { label: "tuần này", unit: "ngày", vs: "so với cùng kỳ tuần trước" },
+  month: { label: "tháng này", unit: "tuần", vs: "so với cùng kỳ tháng trước" },
+  year: { label: "năm nay", unit: "tháng", vs: "so với cùng kỳ năm trước" },
   all: { label: "từ khi tham gia", unit: "năm", vs: "" },
 };
 

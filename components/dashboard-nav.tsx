@@ -52,7 +52,7 @@ export function DashboardBottomNav() {
             key={item.href}
             href={item.href}
             className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
-              active ? "text-brand" : "text-muted-foreground"
+              active ? "text-brand-text" : "text-muted-foreground"
             }`}
           >
             <Icon name={item.icon} />

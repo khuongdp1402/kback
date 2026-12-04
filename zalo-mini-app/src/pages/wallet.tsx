@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Box, Button, Input, Page, Select, Spinner, Text, useSnackbar } from "zmp-ui";
 import { api, ApiError, formatVnd, type MeResponse } from "../lib/api";
-import { openKbackPage } from "../lib/open-link";
+import { LegalFooter } from "../components/legal-footer";
 import { currentTheme, applyTheme, type Theme } from "../lib/theme";
 import { NotificationsCard } from "../components/notifications-card";
 
@@ -81,6 +81,7 @@ export default function WalletPage() {
             Thử lại
           </Button>
         </Box>
+        <LegalFooter />
       </Page>
     );
   }
@@ -89,6 +90,7 @@ export default function WalletPage() {
     return (
       <Page className="kb-page kb-center">
         <Spinner />
+        <LegalFooter />
       </Page>
     );
   }
@@ -245,14 +247,7 @@ export default function WalletPage() {
           ))}
         </Box>
       )}
-      <Box flex justifyContent="center" className="kb-row-gap">
-        <button type="button" className="kb-link" onClick={() => void openKbackPage("/dieu-khoan")}>
-          Điều khoản
-        </button>
-        <button type="button" className="kb-link" onClick={() => void openKbackPage("/chinh-sach-bao-mat")}>
-          Chính sách bảo mật
-        </button>
-      </Box>
+      <LegalFooter />
     </Page>
   );
 }

@@ -27,11 +27,11 @@ export default async function DemoCheckoutPage({
         <DemoCheckoutActions subId={sub} />
         <p className="mt-4 text-xs text-muted-foreground">
           Kiểm tra kết quả tại{" "}
-          <Link href="/transactions" className="font-medium text-brand hover:underline">
+          <Link href="/transactions" className="font-medium text-brand-text hover:underline">
             lịch sử giao dịch
           </Link>{" "}
           hoặc{" "}
-          <Link href="/wallet" className="font-medium text-brand hover:underline">
+          <Link href="/wallet" className="font-medium text-brand-text hover:underline">
             ví hoàn tiền
           </Link>
           .

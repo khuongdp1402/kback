@@ -16,7 +16,7 @@ export default function LoginPage() {
       </div>
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Chưa có tài khoản?{" "}
-        <Link href="/register" className="font-medium text-brand hover:underline">
+        <Link href="/register" className="font-medium text-brand-text hover:underline">
           Đăng ký ngay
         </Link>
       </p>

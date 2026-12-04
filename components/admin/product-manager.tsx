@@ -367,13 +367,13 @@ export function ProductManager({
               </Badge>
               <Link
                 href={`/admin/products/${product.id}`}
-                className="text-sm font-medium text-brand hover:underline"
+                className="text-sm font-medium text-brand-text hover:underline"
               >
                 Tạo video
               </Link>
               <button
                 onClick={() => startEdit(product)}
-                className="text-sm font-medium text-brand hover:underline"
+                className="text-sm font-medium text-brand-text hover:underline"
               >
                 Sửa
               </button>

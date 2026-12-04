@@ -27,7 +27,7 @@ export default async function DealPage({ params }: Props) {
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <Link href="/deals" className="text-sm font-medium text-brand hover:underline">
+      <Link href="/deals" className="text-sm font-medium text-brand-text hover:underline">
         ← Tất cả deal
       </Link>
       <div className="mt-4 grid gap-6 md:grid-cols-2">
@@ -40,7 +40,7 @@ export default async function DealPage({ params }: Props) {
             {deal.shopName}
           </p>
           <h1 className="text-2xl font-bold text-foreground">{deal.name}</h1>
-          {deal.note && <p className="font-semibold text-brand">{deal.note}</p>}
+          {deal.note && <p className="font-semibold text-brand-text">{deal.note}</p>}
           {deal.description && <p className="text-sm text-muted-foreground">{deal.description}</p>}
           <div className="rounded-2xl bg-brand-light/60 p-4">
             <p className="font-display tabular-nums text-2xl font-semibold text-accent">Hoàn {deal.rateFrom}%</p>

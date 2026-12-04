@@ -30,7 +30,7 @@ export default async function TransactionsPage() {
       {transactions.length === 0 ? (
         <Card className="p-10 text-center text-sm text-muted-foreground">
           Chưa có giao dịch nào. Ghé trang{" "}
-          <a href="/shops" className="font-medium text-brand hover:underline">
+          <a href="/shops" className="font-medium text-brand-text hover:underline">
             Shop
           </a>{" "}
           để bắt đầu mua sắm và nhận hoàn tiền.
@@ -62,7 +62,7 @@ export default async function TransactionsPage() {
                       {formatVnd(tx.orderAmount)}
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-display tabular-nums font-medium text-brand">
+                      <p className="font-display tabular-nums font-medium text-money">
                         {formatVnd(tx.cashbackAmount)}
                       </p>
                       <p className="text-xs text-muted-foreground">
