@@ -11,18 +11,11 @@ const DOMAIN_RULES: { pattern: RegExp; network: ShopNetwork }[] = [
   { pattern: /(^|\.)shp\.ee$/i, network: "SHOPEE" },
   { pattern: /(^|\.)lazada\.(vn|com)$/i, network: "LAZADA" },
   { pattern: /(^|\.)tiki\.vn$/i, network: "TIKI" },
-  { pattern: /(^|\.)(shop\.)?tiktok\.com$/i, network: "TIKTOK" },
+  // TikTok Shop temporarily disabled (AccessTrade TIKTOK SHOP CPS prohibits cashback and ignores
+  // product_link API links). Re-enable once a cashback-compatible network (e.g. Involve Asia) is wired.
 ];
 
-/**
- * Hostnames known to be link shorteners that redirect to the real product page on a different
- * domain — AccessTrade's campaigns validate against the FINAL merchant domain, so a shortener
- * URL like vt.tiktok.com must be resolved to its real tiktok.com/shop.tiktok.com destination
- * before we can even detect the network, let alone create a deep link. Confirmed empirically:
- * AccessTrade rejects vt.tiktok.com links with "The link is not part of the campaign" even
- * though the campaign is TikTok Shop — it only recognizes the resolved domain.
- */
-const SHORTENER_HOSTS = [/(^|\.)vt\.tiktok\.com$/i, /(^|\.)shp\.ee$/i];
+const SHORTENER_HOSTS = [/(^|\.)shp\.ee$/i];
 
 export interface DetectedLink {
   network: ShopNetwork;

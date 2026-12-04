@@ -6,7 +6,7 @@ import { EstimateCard } from "../components/estimate-card";
 import { Mascot } from "../components/mascot";
 
 const STEPS = [
-  "Trong Shopee/Lazada/Tiki/TikTok Shop, bấm Chia sẻ → Sao chép liên kết sản phẩm.",
+  "Trong Shopee/Lazada/Tiki, bấm Chia sẻ → Sao chép liên kết sản phẩm.",
   "Mở KBack trong Zalo, dán link — biết ngay được hoàn bao nhiêu tiền.",
   "Bấm “Mua ngay” và thanh toán như bình thường. Đơn hiện trong Ví ở trạng thái chờ xác nhận.",
 ];
@@ -63,7 +63,7 @@ export default function HomePage() {
             Dán link, biết ngay được hoàn bao nhiêu
           </Text.Title>
           <Text size="small" className="kb-hero-sub">
-            Shopee · Lazada · Tiki · TikTok Shop · ShopeeFood — giá không đổi.
+            Shopee · Lazada · Tiki · ShopeeFood — giá không đổi.
           </Text>
         </Box>
       </Box>

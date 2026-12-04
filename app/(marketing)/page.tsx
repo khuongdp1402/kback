@@ -11,7 +11,7 @@ const steps = [
   {
     title: "Dán link hoặc chọn shop",
     description:
-      "Dán link sản phẩm Shopee, Lazada, Tiki, TikTok Shop, ShopeeFood — KBack cho bạn biết ngay sẽ được hoàn bao nhiêu tiền.",
+      "Dán link sản phẩm Shopee, Lazada, Tiki, ShopeeFood — KBack cho bạn biết ngay sẽ được hoàn bao nhiêu tiền.",
   },
   {
     title: "Mua sắm như bình thường",
@@ -55,10 +55,9 @@ const faqs = [
 export const revalidate = 300;
 
 const FALLBACK_SHOPS = [
-  { id: "shopee", name: "Shopee", logoEmoji: "🛒", cashbackRate: 4.5 },
+  { id: "shopee", name: "Shopee", logoEmoji: "🛒", cashbackRate: 1.8 },
   { id: "lazada", name: "Lazada", logoEmoji: "🛍️", cashbackRate: 3.8 },
   { id: "tiki", name: "Tiki", logoEmoji: "📚", cashbackRate: 3.2 },
-  { id: "tiktok-shop", name: "TikTok Shop", logoEmoji: "🎵", cashbackRate: 5.0 },
   { id: "shopeefood", name: "ShopeeFood", logoEmoji: "🍜", cashbackRate: 6.0 },
 ];
 
@@ -108,7 +107,7 @@ export default async function LandingPage() {
               <span className="text-brand">hoàn tiền thật</span>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground lg:mx-0">
-              Dán link sản phẩm Shopee, Lazada, Tiki, TikTok Shop hoặc ShopeeFood để xem ngay số
+              Dán link sản phẩm Shopee, Lazada, Tiki hoặc ShopeeFood để xem ngay số
               tiền bạn được hoàn. Giá không đổi, không tốn thêm phí.
             </p>
             <div className="mt-8">

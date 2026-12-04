@@ -24,7 +24,7 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   title: "KBack — Mua sắm thật, hoàn tiền thật",
   description:
-    "Nhận hoàn tiền mỗi khi mua sắm trên Shopee, Lazada, Tiki, TikTok Shop và ShopeeFood. Đăng ký miễn phí, rút tiền dễ dàng.",
+    "Nhận hoàn tiền mỗi khi mua sắm trên Shopee, Lazada, Tiki và ShopeeFood. Đăng ký miễn phí, rút tiền dễ dàng.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,

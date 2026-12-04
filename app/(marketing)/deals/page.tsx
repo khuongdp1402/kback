@@ -6,7 +6,7 @@ import { Mascot } from "@/components/mascot";
 
 export const metadata: Metadata = {
   title: "Deal hot — KBack",
-  description: "Deal ngon trên Shopee, Lazada, Tiki, TikTok Shop — mua qua KBack được hoàn tiền.",
+  description: "Deal ngon trên Shopee, Lazada, Tiki — mua qua KBack được hoàn tiền.",
 };
 
 export const dynamic = "force-dynamic";

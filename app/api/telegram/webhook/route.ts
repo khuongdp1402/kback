@@ -67,7 +67,7 @@ export async function POST(request: Request) {
     } else {
       await sendTelegramMessage(
         chatId,
-        "Gửi cho mình một link sản phẩm (Shopee, Lazada, Tiki, TikTok Shop, ShopeeFood) để nhận link hoàn tiền, hoặc gõ /vi để xem số dư ví.",
+        "Gửi cho mình một link sản phẩm (Shopee, Lazada, Tiki, ShopeeFood) để nhận link hoàn tiền, hoặc gõ /vi để xem số dư ví.",
       );
     }
   } catch (err) {

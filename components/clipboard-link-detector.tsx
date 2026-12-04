@@ -114,7 +114,7 @@ export function ClipboardLinkDetector() {
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm text-foreground">
                   {error ??
-                    "Không tìm thấy link sản phẩm nào trong clipboard. Copy link Shopee, Lazada, Tiki, TikTok Shop hoặc ShopeeFood rồi thử lại."}
+                    "Không tìm thấy link sản phẩm nào trong clipboard. Copy link Shopee, Lazada, Tiki hoặc ShopeeFood rồi thử lại."}
                 </p>
                 <button
                   onClick={close}

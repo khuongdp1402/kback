@@ -44,7 +44,7 @@ export async function detectShopForUrl(rawUrl: string): Promise<DetectShopResult
 
 export const LINK_ERROR_MESSAGES: Record<"unrecognized" | "shop_not_configured", string> = {
   unrecognized:
-    "Chưa hỗ trợ sàn này. Hiện chỉ nhận link từ Shopee, Lazada, Tiki, TikTok Shop và ShopeeFood.",
+    "Chưa hỗ trợ sàn này. Hiện nhận link từ Shopee, Lazada, Tiki và ShopeeFood.",
   shop_not_configured: "Sàn này tạm thời chưa nhận hoàn tiền. Vui lòng thử lại sau.",
 };
 

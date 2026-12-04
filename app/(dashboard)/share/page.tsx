@@ -31,7 +31,7 @@ export default async function ShareTargetPage({
       <div>
         <h1 className="text-2xl font-bold text-foreground">Tạo link hoàn tiền nhanh</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          KBack tự động nhận link bạn chia sẻ từ Shopee, Lazada, Tiki, TikTok Shop hoặc ShopeeFood.
+          KBack tự động nhận link bạn chia sẻ từ Shopee, Lazada, Tiki hoặc ShopeeFood.
         </p>
       </div>
       <ShareTargetHandler sharedUrl={sharedUrl} />

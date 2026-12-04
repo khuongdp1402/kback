@@ -86,7 +86,7 @@ export class RuleBasedResponder implements ChatResponder {
     if (/\b(chao|hello|hi|alo|hey)\b/.test(text) || text.length <= 2) {
       return result([
         {
-          text: "Chào bạn, mình là Bé Heo của KBack 🐷💰 Dán link sản phẩm Shopee, Lazada, Tiki, TikTok Shop vào đây, mình báo ngay bạn được hoàn bao nhiêu tiền!",
+          text: "Chào bạn, mình là Bé Heo của KBack 🐷💰 Dán link sản phẩm Shopee, Lazada, Tiki vào đây, mình báo ngay bạn được hoàn bao nhiêu tiền!",
         },
       ]);
     }
@@ -106,7 +106,7 @@ export class RuleBasedResponder implements ChatResponder {
           {
             text:
               created.error === "unrecognized"
-                ? "Link này chưa thuộc sàn KBack hỗ trợ. Hiện có Shopee, Lazada, Tiki, TikTok Shop và ShopeeFood nha."
+                ? "Link này chưa thuộc sàn KBack hỗ trợ. Hiện có Shopee, Lazada, Tiki và ShopeeFood nha."
                 : "Sàn này tạm thời chưa nhận hoàn tiền, bạn thử lại sau nhé.",
           },
         ]);
@@ -254,7 +254,7 @@ export class RuleBasedResponder implements ChatResponder {
     return result(
       [
         {
-          text: "Chỉ 3 bước:\n1️⃣ Trong app Shopee/Lazada/Tiki/TikTok Shop: bấm Chia sẻ → Sao chép liên kết\n2️⃣ Dán vào KBack (hoặc gửi cho Bé Heo) → biết ngay được hoàn bao nhiêu\n3️⃣ Bấm Mua ngay, thanh toán như bình thường. Tiền hoàn về Ví khi sàn xác nhận đơn.",
+          text: "Chỉ 3 bước:\n1️⃣ Trong app Shopee/Lazada/Tiki: bấm Chia sẻ → Sao chép liên kết\n2️⃣ Dán vào KBack (hoặc gửi cho Bé Heo) → biết ngay được hoàn bao nhiêu\n3️⃣ Bấm Mua ngay, thanh toán như bình thường. Tiền hoàn về Ví khi sàn xác nhận đơn.",
         },
       ],
       ["Hoàn bao nhiêu %?", "Bao lâu tiền về?", "Có mất phí không?"],

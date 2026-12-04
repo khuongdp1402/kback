@@ -1,7 +1,7 @@
 {
   "name": "KBack — Mua sắm thật, hoàn tiền thật",
   "short_name": "KBack",
-  "description": "Nhận hoàn tiền mỗi khi mua sắm trên Shopee, Lazada, Tiki, TikTok Shop và ShopeeFood.",
+  "description": "Nhận hoàn tiền mỗi khi mua sắm trên Shopee, Lazada, Tiki và ShopeeFood.",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",

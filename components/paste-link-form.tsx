@@ -143,7 +143,7 @@ export function PasteLinkForm({ mode = "auth", initialUrl = "" }: PasteLinkFormP
           required
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="Dán đường dẫn sản phẩm Shopee, Lazada, Tiki, TikTok Shop, ShopeeFood..."
+          placeholder="Dán đường dẫn sản phẩm Shopee, Lazada, Tiki, ShopeeFood..."
           className="w-full flex-1 rounded-full border border-border bg-surface px-4.5 py-2.5 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
         />
         <Button type="submit" disabled={loading} className="shrink-0">

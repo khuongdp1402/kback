@@ -83,7 +83,7 @@ export function PwaInstallBanner() {
         <p className="font-semibold text-foreground">Cài KBack lên màn hình chính</p>
         {deferredPrompt ? (
           <p className="text-xs text-muted-foreground">
-            Mở nhanh như app native và hỗ trợ chia sẻ link trực tiếp từ Shopee, Lazada, TikTok Shop.
+            Mở nhanh như app native và hỗ trợ chia sẻ link trực tiếp từ Shopee, Lazada, Tiki.
           </p>
         ) : (
           <p className="text-xs text-muted-foreground">

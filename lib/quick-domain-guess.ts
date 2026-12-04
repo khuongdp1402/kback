@@ -15,8 +15,6 @@ const QUICK_LABELS: { pattern: RegExp; label: string }[] = [
   { pattern: /(^|\.)shp\.ee$/i, label: "Shopee" },
   { pattern: /(^|\.)lazada\.(vn|com)$/i, label: "Lazada" },
   { pattern: /(^|\.)tiki\.vn$/i, label: "Tiki" },
-  { pattern: /(^|\.)(shop\.)?tiktok\.com$/i, label: "TikTok Shop" },
-  { pattern: /(^|\.)vt\.tiktok\.com$/i, label: "TikTok Shop" },
 ];
 
 export function quickGuessNetworkLabel(rawUrl: string): string | null {

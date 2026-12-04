@@ -12,9 +12,10 @@ const shops = [
     name: "Shopee",
     logoEmoji: "🛒",
     network: "SHOPEE" as const,
-    cashbackRate: 4.5,
+    cashbackRate: 1.8,
     baseUrl: "https://shopee.vn",
     description: "Hoàn tiền cho mọi đơn hàng trên Shopee, từ thời trang đến điện tử.",
+    accessTradeCampaignId: "4751584435713464237",
   },
   {
     slug: "lazada",
@@ -35,15 +36,6 @@ const shops = [
     description: "Mua sách, đồ gia dụng, công nghệ trên Tiki và nhận hoàn tiền.",
   },
   {
-    slug: "tiktok-shop",
-    name: "TikTok Shop",
-    logoEmoji: "🎵",
-    network: "TIKTOK" as const,
-    cashbackRate: 5.0,
-    baseUrl: "https://shop.tiktok.com",
-    description: "Mua sắm qua TikTok Shop, nhận hoàn tiền cho các đơn livestream.",
-  },
-  {
     slug: "shopeefood",
     name: "ShopeeFood",
     logoEmoji: "🍜",
@@ -55,11 +47,17 @@ const shops = [
 ];
 
 async function main() {
+  // Remove TikTok Shop if it has no historical transactions (paused until a cashback-compatible network is connected).
+  await prisma.shop.deleteMany({
+    where: { slug: "tiktok-shop", transactions: { none: {} } },
+  });
+
   for (const shop of shops) {
+    const { accessTradeCampaignId, ...baseFields } = shop;
     await prisma.shop.upsert({
       where: { slug: shop.slug },
-      update: shop,
-      create: shop,
+      update: baseFields,
+      create: { ...baseFields, ...(accessTradeCampaignId ? { accessTradeCampaignId } : {}) },
     });
   }
 
