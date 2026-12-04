@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AppState, Pressable, StyleSheet, Text, View } from "react-native";
+import { AppState, type AppStateStatus, Pressable, StyleSheet, Text, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { Icon } from "./icons";
 import { detectMarketplace } from "./hosts";
@@ -24,22 +24,32 @@ export function ClipboardBanner({
   const c = COLORS[scheme];
 
   useEffect(() => {
+    // iOS 16+ shows an "Allow Paste" prompt on each clipboard read. Read at most once per
+    // foreground session; a failed/denied read is remembered until the app goes to background.
+    let readThisSession = false;
+    let prev: AppStateStatus = AppState.currentState;
+
     async function check() {
+      if (readThisSession) return;
+      readThisSession = true;
       try {
         if (!(await Clipboard.hasUrlAsync())) return;
         const url = (await Clipboard.getUrlAsync())?.trim();
         if (!url || url === lastSeen.current) return;
+        lastSeen.current = url;
         const label = detectMarketplace(url);
         if (!label) return;
-        lastSeen.current = url;
         setDetected({ url, label });
       } catch {
-        // Clipboard unavailable or permission denied: stay silent.
+        // Clipboard unavailable or permission denied: stay silent until next foreground.
       }
     }
     void check();
     const sub = AppState.addEventListener("change", (s) => {
-      if (s === "active") void check();
+      if (s === "background") readThisSession = false;
+      // Only background -> active; inactive -> active also fires after system alerts.
+      if (s === "active" && prev === "background") void check();
+      prev = s;
     });
     return () => sub.remove();
   }, []);
