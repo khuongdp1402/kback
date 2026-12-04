@@ -93,7 +93,7 @@ export function ShareTargetHandler({ sharedUrl }: { sharedUrl: string | null }) 
             href={result.trackedUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 w-full items-center justify-center rounded-full bg-brand px-6 text-sm font-semibold text-white hover:bg-brand-dark"
+            className="inline-flex h-11 w-full items-center justify-center rounded-full bg-brand px-6 text-sm font-semibold text-on-brand hover:bg-brand-dark"
           >
             Mở liên kết & mua ngay
           </a>

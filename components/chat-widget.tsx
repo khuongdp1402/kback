@@ -94,13 +94,13 @@ export function ChatWidget({ aboveBottomNav = false }: { aboveBottomNav?: boolea
           role="dialog"
           aria-label="Chat với Bé Heo"
         >
-          <div className="flex items-center gap-3 bg-brand px-4 py-3 text-white">
+          <div className="flex items-center gap-3 bg-brand px-4 py-3 text-on-brand">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
               <Mascot className="h-9 w-9" title="" />
             </span>
             <div className="flex-1">
               <p className="font-semibold leading-tight">Bé Heo KBack</p>
-              <p className="text-xs text-white/80">Trả lời ngay · tự động</p>
+              <p className="text-xs text-on-brand/80">Trả lời ngay · tự động</p>
             </div>
             <button
               type="button"
@@ -116,7 +116,7 @@ export function ChatWidget({ aboveBottomNav = false }: { aboveBottomNav?: boolea
             {messages.map((m) =>
               m.from === "user" ? (
                 <div key={m.id} className="flex justify-end">
-                  <p className="max-w-[80%] break-words rounded-2xl rounded-br-md bg-brand px-3.5 py-2 text-sm text-white">
+                  <p className="max-w-[80%] break-words rounded-2xl rounded-br-md bg-brand px-3.5 py-2 text-sm text-on-brand">
                     {m.reply.text}
                   </p>
                 </div>
@@ -174,7 +174,7 @@ export function ChatWidget({ aboveBottomNav = false }: { aboveBottomNav?: boolea
             <button
               type="submit"
               disabled={sending || !input.trim()}
-              className="rounded-full bg-brand px-4 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-full bg-brand px-4 text-sm font-semibold text-on-brand disabled:opacity-50"
             >
               Gửi
             </button>
@@ -187,7 +187,7 @@ export function ChatWidget({ aboveBottomNav = false }: { aboveBottomNav?: boolea
 
 function ReplyLink({ link }: { link: { url: string; label: string } }) {
   const className =
-    "inline-flex h-9 items-center justify-center rounded-full bg-brand px-4 text-xs font-semibold text-white hover:bg-brand-dark";
+    "inline-flex h-9 items-center justify-center rounded-full bg-brand px-4 text-xs font-semibold text-on-brand hover:bg-brand-dark";
   if (link.url.startsWith("/") && !link.url.startsWith("/demo-checkout")) {
     return (
       <Link href={link.url} className={className}>

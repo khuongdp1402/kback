@@ -15,6 +15,8 @@
   --brand-text: #87561c;
   --money: #0b7a4f;
   --danger: #b42318;
+  --on-brand: #1c1a14;
+  --on-money: #ffffff;
   --brand-gradient: linear-gradient(135deg, #f8c98a 0%, #d3c396 100%);
 
   /* Legacy aliases so not-yet-redesigned pages keep resolving */
@@ -42,6 +44,7 @@
   --brand-text: #fcc988;
   --money: #3dd69e;
   --danger: #ff8a80;
+  --on-money: #0e1f17;
 }
 
 @theme inline {
@@ -58,6 +61,8 @@
   --color-brand-text: var(--brand-text);
   --color-money: var(--money);
   --color-danger: var(--danger);
+  --color-on-brand: var(--on-brand);
+  --color-on-money: var(--on-money);
 
   --color-brand-dark: var(--brand-dark);
   --color-brand-light: var(--brand-light);

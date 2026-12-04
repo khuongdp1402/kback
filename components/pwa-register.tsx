@@ -97,7 +97,7 @@ export function PwaInstallBanner() {
           <button
             type="button"
             onClick={handleInstall}
-            className="inline-flex h-8 items-center justify-center rounded-full bg-brand px-3.5 text-xs font-medium text-white hover:bg-brand-dark"
+            className="inline-flex h-8 items-center justify-center rounded-full bg-brand px-3.5 text-xs font-medium text-on-brand hover:bg-brand-dark"
           >
             Cài ngay
           </button>

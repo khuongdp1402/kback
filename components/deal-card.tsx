@@ -26,7 +26,7 @@ export function DealCard({ deal, priority = false }: { deal: DealItem; priority?
         <div className="mt-auto flex gap-2 pt-1">
           <a
             href={`/deals/${deal.id}/go`}
-            className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-brand px-3 text-xs font-semibold text-white hover:bg-brand-dark"
+            className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-brand px-3 text-xs font-semibold text-on-brand hover:bg-brand-dark"
           >
             Mua & hoàn tiền
           </a>

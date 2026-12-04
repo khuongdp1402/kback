@@ -93,7 +93,7 @@ export function TelegramLinkCard() {
               href={data.botDeepLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-brand px-5 text-sm font-medium text-white hover:bg-brand-dark"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-brand px-5 text-sm font-medium text-on-brand hover:bg-brand-dark"
             >
               Mở Bot Telegram
             </a>

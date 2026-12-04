@@ -51,7 +51,7 @@ export default async function DealPage({ params }: Props) {
           <div className="flex gap-2">
             <a
               href={`/deals/${deal.id}/go`}
-              className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark"
+              className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-brand px-5 text-sm font-semibold text-on-brand hover:bg-brand-dark"
             >
               Mua & nhận hoàn tiền
             </a>

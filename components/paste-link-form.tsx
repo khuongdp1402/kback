@@ -164,7 +164,7 @@ export function PasteLinkForm({ mode = "auth", initialUrl = "" }: PasteLinkFormP
           <EstimateSummary estimate={estimate} />
           <Link
             href={`/register?url=${encodeURIComponent(url)}`}
-            className="inline-flex h-10 w-full items-center justify-center rounded-full bg-brand px-5 text-sm font-medium text-white hover:bg-brand-dark sm:w-auto"
+            className="inline-flex h-10 w-full items-center justify-center rounded-full bg-brand px-5 text-sm font-medium text-on-brand hover:bg-brand-dark sm:w-auto"
           >
             Tạo tài khoản miễn phí để lấy link
           </Link>
@@ -220,7 +220,7 @@ export function PasteLinkForm({ mode = "auth", initialUrl = "" }: PasteLinkFormP
               href={result.trackedUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-brand px-4 text-xs font-medium text-white hover:bg-brand-dark transition-colors shrink-0"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-brand px-4 text-xs font-medium text-on-brand hover:bg-brand-dark transition-colors shrink-0"
             >
               <span>Mở liên kết ngay</span>
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

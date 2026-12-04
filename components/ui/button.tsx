@@ -6,12 +6,12 @@ type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-brand text-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_0_0_1px_rgba(0,0,0,0.03)_inset] hover:bg-brand-dark",
+    "bg-brand text-on-brand shadow-[0_1px_2px_rgba(0,0,0,0.08),0_0_0_1px_rgba(0,0,0,0.03)_inset] hover:bg-brand-dark",
   secondary:
     "bg-surface text-foreground border border-border hover:bg-surface-muted",
   ghost: "text-foreground hover:bg-surface-muted",
-  accent: "bg-accent text-white hover:bg-accent-dark",
-  garnet: "bg-garnet text-white hover:bg-garnet-dark",
+  accent: "bg-accent text-on-money hover:bg-accent-dark",
+  garnet: "bg-garnet text-on-brand hover:bg-garnet-dark",
 };
 
 const sizeClasses: Record<Size, string> = {

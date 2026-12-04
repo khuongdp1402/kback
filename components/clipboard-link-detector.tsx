@@ -96,7 +96,7 @@ export function ClipboardLinkDetector() {
       {!open && (
         <button
           onClick={handleCheckClipboard}
-          className="fixed bottom-20 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-2xl text-white shadow-lg transition-transform hover:scale-105 md:bottom-6"
+          className="fixed bottom-20 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-2xl text-on-brand shadow-lg transition-transform hover:scale-105 md:bottom-6"
           aria-label="Kiểm tra clipboard để nhận hoàn tiền"
         >
           📋
@@ -147,7 +147,7 @@ export function ClipboardLinkDetector() {
                 <button
                   onClick={handleActivate}
                   disabled={loading}
-                  className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-brand px-4 text-sm font-medium text-white hover:bg-brand-dark disabled:opacity-50"
+                  className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand-dark disabled:opacity-50"
                 >
                   {loading ? "Đang tạo liên kết..." : "Nhận hoàn tiền"}
                 </button>
@@ -179,7 +179,7 @@ export function ClipboardLinkDetector() {
                 href={result.trackedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-brand px-4 text-sm font-medium text-white hover:bg-brand-dark"
+                className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand-dark"
                 onClick={close}
               >
                 Mở liên kết & mua ngay
