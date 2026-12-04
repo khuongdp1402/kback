@@ -27,8 +27,6 @@ export function EstimateSummary({ estimate }: { estimate: CashbackEstimate }) {
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
         Tiền về ví sau khi sàn xác nhận đơn. {estimate.settlement}; tiền “chờ duyệt” có thể bị huỷ.
-        {estimate.topTierRate > estimate.userRate &&
-          ` Hạng Vàng được hoàn tới ${estimate.topTierRate}%.`}
       </p>
     </div>
   );

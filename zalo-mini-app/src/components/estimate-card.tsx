@@ -26,8 +26,7 @@ export function EstimateCard({ estimate }: { estimate: CashbackEstimate }) {
         ))}
       </Box>
       <Text size="xSmall" className="kb-muted kb-mt8">
-        Tiền về ví sau khi sàn xác nhận đơn, thường {estimate.settlement}.
-        {estimate.topTierRate > estimate.userRate && ` Hạng Vàng được hoàn tới ${estimate.topTierRate}%.`}
+        Tiền về ví sau khi sàn xác nhận đơn. {estimate.settlement}.
       </Text>
     </Box>
   );

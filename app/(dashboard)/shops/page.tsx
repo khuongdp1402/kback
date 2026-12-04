@@ -64,7 +64,6 @@ export default async function ShopsPage({
           const rate = membership
             ? userCashbackRate(shop.cashbackRate, membership.shareRate)
             : publicRateRange(shop.cashbackRate).from;
-          const topRate = publicRateRange(shop.cashbackRate).upTo;
           return (
             <Card key={shop.id} className="flex flex-col p-5 transition-shadow hover:shadow-md">
               <div className="flex items-center gap-3">
@@ -81,7 +80,6 @@ export default async function ShopsPage({
               <p className="mt-3 flex-1 text-sm text-muted-foreground">{shop.description}</p>
               <p className="mt-2 text-xs text-muted-foreground">
                 {settlementText(shop)}
-                {topRate > rate && ` · Hạng Vàng: ${topRate}%`}
               </p>
               <LinkButton
                 href={`/api/affiliate/redirect/${shop.slug}`}

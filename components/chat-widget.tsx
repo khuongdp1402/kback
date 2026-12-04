@@ -51,9 +51,25 @@ export function ChatWidget({ aboveBottomNav = false }: { aboveBottomNav?: boolea
   );
 }
 
+/** App mode sticks for the session: internal navigation drops `?app=1` from the URL. */
+function useAppMode(urlApp: boolean): boolean {
+  const [stored, setStored] = useState(false);
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | undefined;
+    try {
+      if (urlApp) sessionStorage.setItem("kback-app", "1");
+      else if (sessionStorage.getItem("kback-app") === "1") t = setTimeout(() => setStored(true), 0);
+    } catch {
+      /* storage unavailable */
+    }
+    return () => clearTimeout(t);
+  }, [urlApp]);
+  return urlApp || stored;
+}
+
 function ChatWidgetGate({ aboveBottomNav }: { aboveBottomNav: boolean }) {
   const params = useSearchParams();
-  const inApp = params.get("app") === "1";
+  const inApp = useAppMode(params.get("app") === "1");
   const chatOnly = params.get("chat") === "1";
   if (inApp && !chatOnly) return null;
   return <ChatPanel aboveBottomNav={aboveBottomNav} startOpen={inApp && chatOnly} />;
