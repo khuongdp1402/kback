@@ -13,6 +13,7 @@ import { statusLabel, statusTone } from "@/lib/transaction-status";
 import { PasteLinkForm } from "@/components/paste-link-form";
 import { DealCard } from "@/components/deal-card";
 import { listDeals } from "@/lib/deals";
+import { getCommissionStats } from "@/lib/stats/commission-stats";
 
 export default async function DashboardPage({
   searchParams,
@@ -29,7 +30,7 @@ export default async function DashboardPage({
   const initialPasteUrl =
     typeof paste === "string" && /^https?:\/\//i.test(paste) ? paste.slice(0, 2048) : undefined;
 
-  const [wallet, membership, recentTransactions, shops, deals] = await Promise.all([
+  const [wallet, membership, recentTransactions, shops, deals, monthStats] = await Promise.all([
     getWalletSummary(userId),
     getMembershipStatus(userId),
     prisma.transaction.findMany({
@@ -40,6 +41,7 @@ export default async function DashboardPage({
     }),
     prisma.shop.findMany({ orderBy: { cashbackRate: "desc" } }),
     listDeals({ limit: 4 }),
+    getCommissionStats(userId, "month"),
   ]);
 
   const firstName = session.user.name?.split(" ").pop() ?? "bạn";
@@ -78,6 +80,20 @@ export default async function DashboardPage({
           </Link>
         </div>
       </GoldCard>
+
+      {/* Month stats */}
+      <Link
+        href="/stats"
+        className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4 hover:bg-surface-muted"
+      >
+        <div>
+          <p className="text-xs text-muted-foreground">Tháng này</p>
+          <p className="font-display tabular-nums text-lg font-semibold text-money">
+            +{formatVnd(monthStats.total)}
+          </p>
+        </div>
+        <span className="text-sm font-semibold text-brand-text">Xem thống kê</span>
+      </Link>
 
       {/* Paste link */}
       <Card className="p-5">
