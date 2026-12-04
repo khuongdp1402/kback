@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/icons";
@@ -51,28 +51,33 @@ export function ChatWidget({ aboveBottomNav = false }: { aboveBottomNav?: boolea
   );
 }
 
+const noopSubscribe = () => () => {};
+
 /** App mode sticks for the session: internal navigation drops `?app=1` from the URL. */
-function useAppMode(urlApp: boolean): boolean {
-  const [stored, setStored] = useState(false);
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout> | undefined;
-    try {
-      if (urlApp) sessionStorage.setItem("kback-app", "1");
-      else if (sessionStorage.getItem("kback-app") === "1") t = setTimeout(() => setStored(true), 0);
-    } catch {
-      /* storage unavailable */
-    }
-    return () => clearTimeout(t);
-  }, [urlApp]);
-  return urlApp || stored;
+function readAppMode(urlApp: boolean): boolean {
+  try {
+    if (urlApp) sessionStorage.setItem("kback-app", "1");
+    return urlApp || sessionStorage.getItem("kback-app") === "1";
+  } catch {
+    return urlApp;
+  }
 }
 
 function ChatWidgetGate({ aboveBottomNav }: { aboveBottomNav: boolean }) {
   const params = useSearchParams();
-  const inApp = useAppMode(params.get("app") === "1");
+  // false on the server and first client render (no hydration mismatch, no flash), true after mount.
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  if (!mounted) return null;
+  const inApp = readAppMode(params.get("app") === "1");
   const chatOnly = params.get("chat") === "1";
   if (inApp && !chatOnly) return null;
-  return <ChatPanel aboveBottomNav={aboveBottomNav} startOpen={inApp && chatOnly} />;
+  return (
+    <ChatPanel
+      key={inApp && chatOnly ? "open" : "closed"}
+      aboveBottomNav={aboveBottomNav}
+      startOpen={inApp && chatOnly}
+    />
+  );
 }
 
 function ChatPanel({ aboveBottomNav, startOpen }: { aboveBottomNav: boolean; startOpen: boolean }) {
