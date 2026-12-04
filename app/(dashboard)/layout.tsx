@@ -7,6 +7,7 @@ import { SignOutButton } from "@/components/sign-out-button";
 import { ClipboardLinkDetector } from "@/components/clipboard-link-detector";
 import { PwaInstallBanner } from "@/components/pwa-register";
 import { ChatWidget } from "@/components/chat-widget";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { NotificationBell } from "@/components/notification-bell";
 import { countUnread } from "@/lib/notify/list";
 
@@ -23,7 +24,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <aside className="hidden w-64 shrink-0 border-r border-border bg-surface p-4 md:flex md:flex-col">
         <div className="flex items-center justify-between">
           <Logo className="px-2 py-2" />
-          <NotificationBell unread={unread} />
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <NotificationBell unread={unread} />
+          </div>
         </div>
         <div className="mt-6 flex-1">
           <DashboardSidebarNav />
@@ -47,6 +51,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <header className="flex items-center justify-between border-b border-border bg-surface px-4 py-3 md:hidden">
         <Logo />
         <div className="flex items-center gap-1">
+          <ThemeToggle />
           <NotificationBell unread={unread} />
           <SignOutButton />
         </div>
