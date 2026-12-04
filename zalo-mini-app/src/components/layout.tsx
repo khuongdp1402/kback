@@ -5,6 +5,7 @@ import HomePage from "../pages/home";
 import WalletPage from "../pages/wallet";
 import ChatPage from "../pages/chat";
 import DealsPage from "../pages/deals";
+import { useTheme } from "../lib/theme";
 import StatsPage from "../pages/stats";
 import { Icon } from "./icons";
 import { ChatFab } from "./chat-fab";
@@ -58,8 +59,9 @@ function Gate() {
 }
 
 export default function Layout() {
+  const theme = useTheme();
   return (
-    <App theme="light">
+    <App theme={theme}>
       <SnackbarProvider>
         <SessionProvider>
           <ZMPRouter memoryRouter>

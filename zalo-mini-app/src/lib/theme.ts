@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { getSystemInfo } from "zmp-sdk/apis";
 
 const KEY = "kback-theme";
@@ -9,6 +10,7 @@ export function currentTheme(): Theme {
 
 export function applyTheme(t: Theme) {
   document.documentElement.dataset.theme = t;
+  window.dispatchEvent(new Event("kback-theme"));
   try {
     localStorage.setItem(KEY, t);
   } catch {
@@ -30,4 +32,15 @@ export function initTheme() {
     /* outside Zalo */
   }
   document.documentElement.dataset.theme = t;
+}
+
+/** Live current theme for React (updates when applyTheme runs). */
+export function useTheme(): Theme {
+  const [t, setT] = useState<Theme>(currentTheme());
+  useEffect(() => {
+    const on = () => setT(currentTheme());
+    window.addEventListener("kback-theme", on);
+    return () => window.removeEventListener("kback-theme", on);
+  }, []);
+  return t;
 }
