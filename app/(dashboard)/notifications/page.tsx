@@ -22,7 +22,7 @@ export default async function NotificationsPage() {
         <Card className="flex flex-col items-center gap-3 p-8 text-center">
           <Mascot className="h-16 w-16" title="" withCoin={false} />
           <p className="text-sm text-muted-foreground">
-            Chưa có thông báo. Bé Heo sẽ báo khi đơn được ghi nhận và khi tiền hoàn về ví.
+            Chưa có thông báo. Heo Bỏ Ống sẽ báo khi đơn được ghi nhận và khi tiền hoàn về ví.
           </p>
         </Card>
       ) : (

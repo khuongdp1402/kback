@@ -1,54 +1,28 @@
 import { LinkButton } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import Link from "next/link";
+import { Icon } from "@/components/icons";
 import { Mascot } from "@/components/mascot";
 import { PasteLinkForm } from "@/components/paste-link-form";
 import { prisma } from "@/lib/prisma";
 import { formatVnd } from "@/lib/format";
 import { estimateCashbackVnd, NEW_MEMBER_SHARE, publicRateRange } from "@/lib/cashback-rate";
-import { TIERS } from "@/lib/membership";
-
-const steps = [
-  {
-    title: "Dán link hoặc chọn shop",
-    description:
-      "Dán link sản phẩm Shopee, Lazada, Tiki, ShopeeFood — KBack cho bạn biết ngay sẽ được hoàn bao nhiêu tiền.",
-  },
-  {
-    title: "Mua sắm như bình thường",
-    description:
-      "Bạn được chuyển thẳng tới sàn quen thuộc, thanh toán và mua sắm hoàn toàn bình thường — giá không đổi.",
-  },
-  {
-    title: "Nhận hoàn tiền vào ví",
-    description:
-      "Đơn được ghi nhận ngay ở trạng thái “chờ xác nhận”. Khi sàn xác nhận (thường 30–60 ngày), tiền vào ví và rút về ngân hàng.",
-  },
-];
 
 const faqs = [
   {
-    q: "Tỷ lệ hoàn hiển thị có phải con số thật?",
-    a: "Có. Tỷ lệ KBack hiển thị là mức bạn thực nhận ở hạng hiện tại — không phải “lên tới”, cũng không phải hoa hồng sàn trả cho KBack. Mỗi đơn hiện rõ trạng thái chờ xác nhận / đã xác nhận / bị huỷ kèm số tiền tương ứng.",
+    q: "Tỷ lệ hiển thị có phải số tôi thực nhận?",
+    a: "Có. Đó là mức bạn nhận ở hạng hiện tại — không phải “tối đa”, không phải hoa hồng sàn trả cho KBack.",
   },
   {
-    q: "KBack hoạt động như thế nào?",
-    a: `Khi bạn mua sắm qua liên kết của KBack, sàn TMĐT trả một khoản hoa hồng affiliate cho chúng tôi. Bạn nhận ${Math.round(TIERS[0].shareRate * 100)}%–${Math.round(TIERS[TIERS.length - 1].shareRate * 100)}% khoản đó (tuỳ hạng thành viên) dưới dạng hoàn tiền — ví dụ sàn trả 10% thì bạn nhận ít nhất ${Math.round(TIERS[0].shareRate * 10)}%.`,
+    q: "Bao lâu tiền về ví?",
+    a: "Đơn hiện “chờ duyệt” ngay khi sàn ghi nhận. Sàn xác nhận tuỳ sàn, thường 1–3 tháng, sau đó tiền chuyển sang số dư rút được.",
   },
   {
-    q: "Bao lâu thì tôi nhận được tiền hoàn?",
-    a: "Đơn hàng hiện trong ví ở trạng thái “chờ xác nhận” ngay sau khi sàn ghi nhận. Sàn thường cần 30–60 ngày (hết thời hạn đổi trả + đối soát) để xác nhận; ShopeeFood thường nhanh hơn. Sau khi xác nhận, tiền chuyển sang số dư khả dụng.",
+    q: "Vì sao đơn bị huỷ hoàn tiền?",
+    a: "Đơn trả hàng/huỷ, mở link khác trước khi thanh toán, hoặc dùng mã giảm giá không áp dụng hoa hồng thì sàn không trả hoa hồng.",
   },
   {
-    q: "Vì sao có đơn bị huỷ hoàn tiền?",
-    a: "Nếu đơn bị trả hàng, huỷ, hoặc sàn không ghi nhận (ví dụ bạn mở link khác trước khi thanh toán, dùng một số voucher không áp dụng hoa hồng), sàn sẽ không trả hoa hồng cho đơn đó.",
-  },
-  {
-    q: "Tôi có thể rút tiền bằng cách nào?",
-    a: "Khi số dư khả dụng đủ mức tối thiểu, bạn tạo yêu cầu rút tiền về tài khoản ngân hàng bất kỳ lúc nào từ trang Ví.",
-  },
-  {
-    q: "Mua hàng qua KBack có tốn thêm phí không?",
-    a: "Không. Giá sản phẩm hoàn toàn giống như khi bạn mua trực tiếp trên sàn — hoàn tiền là một phần hoa hồng affiliate mà KBack chia sẻ lại cho bạn.",
+    q: "Có mất phí hay mua đắt hơn không?",
+    a: "Không. Giá giống hệt mua trực tiếp; tiền hoàn là phần hoa hồng KBack chia lại cho bạn.",
   },
 ];
 
@@ -89,139 +63,137 @@ export default async function LandingPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(80% 60% at 50% -10%, var(--brand-light), var(--background) 70%)",
-          }}
-        />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:gap-8">
-          <div className="text-center lg:text-left">
-            <span className="inline-block rounded-full bg-surface px-4 py-1.5 text-sm font-medium text-brand-dark shadow-sm ring-1 ring-border">
-              Biết trước được hoàn bao nhiêu — trước khi mua
-            </span>
-            <h1 className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Mua sắm thật,{" "}
-              <span className="text-brand">hoàn tiền thật</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground lg:mx-0">
-              Dán link sản phẩm Shopee, Lazada, Tiki hoặc ShopeeFood để xem ngay số
-              tiền bạn được hoàn. Giá không đổi, không tốn thêm phí.
-            </p>
-            <div className="mt-8">
-              <PasteLinkForm mode="public" />
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-12 pt-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="flex flex-col gap-5 text-center lg:text-left">
+          <span className="self-center rounded-full bg-brand-soft px-3.5 py-1.5 text-[13px] font-semibold text-brand-text lg:self-start">
+            Biết trước được hoàn bao nhiêu — trước khi mua
+          </span>
+          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[56px]">
+            Mua sắm như thường,
+            <br />
+            nhận <span className="bg-linear-to-b from-transparent from-60% to-brand to-60% px-0.5">hoàn tiền thật</span>
+          </h1>
+          <p className="mx-auto max-w-xl text-lg text-muted-foreground lg:mx-0">
+            Dán link sản phẩm để xem số tiền bạn thực nhận. Giá không đổi, không tốn phí.
+          </p>
+          <div className="max-w-2xl">
+            <PasteLinkForm mode="public" />
+          </div>
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground lg:justify-start">
+            <li className="flex items-center gap-1.5">
+              <Icon name="shield" className="h-[18px] w-[18px] text-money" />
+              Không cần đăng nhập để xem
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Icon name="clock" className="h-[18px] w-[18px] text-money" />
+              Đối soát tuỳ sàn, thường 1–3 tháng
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Icon name="bank" className="h-[18px] w-[18px] text-money" />
+              Rút về mọi ngân hàng
+            </li>
+          </ul>
+          <div className="flex justify-center lg:justify-start">
+            <LinkButton href="/register" variant="secondary" size="md">
+              Đăng ký miễn phí
+            </LinkButton>
+          </div>
+        </div>
+
+        {/* Hero visual: Heo Bỏ Ống mascot + illustration computed from real rates */}
+        {exampleShop && (
+          <div className="mx-auto w-full max-w-sm lg:mx-0">
+            <div className="relative flex aspect-square items-center justify-center rounded-[3rem] bg-brand-soft">
+              <Mascot className="h-3/4 w-3/4" />
+              <div className="absolute -left-2 top-10 rounded-2xl border border-border bg-surface p-3 shadow-lg sm:-left-5">
+                <p className="text-xs text-muted-foreground">
+                  Đơn minh hoạ {formatVnd(EXAMPLE_ORDER)}
+                </p>
+                <p className="font-display text-[22px] tabular-nums text-money">
+                  +{formatVnd(exampleCashback)}
+                </p>
+              </div>
+              <div className="absolute -right-2 bottom-12 rounded-2xl border border-border bg-surface p-3 shadow-lg sm:-right-4">
+                <p className="text-xs text-muted-foreground">Bạn thực nhận</p>
+                <p className="font-display text-[22px] tabular-nums text-foreground">{exampleRate}%</p>
+              </div>
             </div>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <LinkButton href="/register" variant="secondary" size="md">
-                Đăng ký miễn phí
-              </LinkButton>
-              <LinkButton href="#how-it-works" variant="ghost" size="md">
-                Xem cách hoạt động
-              </LinkButton>
-            </div>
-            <p className="mt-4 text-xs text-muted-foreground">
-              Không cần đăng nhập để xem ước tính · Rút tiền về ngân hàng
+            <p className="mt-3 text-center text-xs text-muted-foreground">
+              Minh hoạ theo {exampleShop.name}, hạng Thành viên; số thực tế tuỳ ngành hàng và giá trị đơn.
             </p>
           </div>
-
-          {/* Hero visual — Bé Heo mascot + an illustration computed from real rates */}
-          {exampleShop && (
-            <div className="mx-auto w-full max-w-sm lg:mx-0">
-              <div className="relative flex aspect-square items-center justify-center rounded-[3rem] bg-brand-light">
-                <Mascot className="h-3/4 w-3/4 drop-shadow-[0_18px_30px_rgba(214,51,108,0.25)]" />
-                <Card className="absolute -left-2 top-8 p-3 sm:-left-6">
-                  <p className="text-xs text-muted-foreground">
-                    Đơn {exampleShop.name} {formatVnd(EXAMPLE_ORDER)}
-                  </p>
-                  <p className="font-display tabular-nums text-lg font-semibold text-accent">
-                    +{formatVnd(exampleCashback)}
-                  </p>
-                </Card>
-                <Card className="absolute -right-2 bottom-10 p-3 sm:-right-6">
-                  <p className="text-xs text-muted-foreground">Bạn nhận</p>
-                  <p className="font-display tabular-nums text-lg font-semibold text-brand">
-                    {exampleRate}%
-                  </p>
-                </Card>
-              </div>
-              <p className="mt-3 text-center text-xs text-muted-foreground">
-                Minh hoạ theo tỷ lệ hạng Thành viên hiện tại; số thực tế tuỳ giá trị và loại sản phẩm.
-              </p>
-            </div>
-          )}
-        </div>
+        )}
       </section>
 
-      {/* Partner logos */}
-      <section id="shops" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-center text-2xl font-bold text-foreground sm:text-3xl">
-          Hoàn tiền trên các sàn bạn đã tin dùng
-        </h2>
-        <p className="mx-auto mt-3 max-w-lg text-center text-muted-foreground">
-          Tỷ lệ dưới đây là mức <strong>bạn thực nhận</strong> khi mới đăng ký. Mua càng nhiều,
-          hạng càng cao, tỷ lệ càng tăng.
-        </p>
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+      {/* Shops */}
+      <section id="shops" className="mx-auto flex max-w-6xl flex-col gap-5 px-4 pb-14 pt-6 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-[28px] font-extrabold tracking-tight text-foreground">
+              Tỷ lệ bạn thực nhận
+            </h2>
+            <p className="mt-1.5 text-[15px] text-muted-foreground">
+              Mức của hạng Thành viên. Số thật tuỳ ngành hàng, hiển thị khi dán link.
+            </p>
+          </div>
+          <Link href="/deals" className="text-[15px] font-semibold text-brand-text hover:opacity-80">
+            Xem ưu đãi →
+          </Link>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
           {shops.map((shop) => {
             const range = publicRateRange(shop.cashbackRate);
             return (
-              <Card
+              <div
                 key={shop.id}
-                className="flex flex-col items-center gap-2 p-6 text-center transition-shadow hover:shadow-md"
+                className="flex items-center gap-3.5 rounded-[18px] border border-border bg-surface p-4"
               >
-                <span className="text-3xl">{shop.logoEmoji}</span>
-                <span className="font-semibold text-foreground">{shop.name}</span>
-                <span className="font-display tabular-nums text-sm font-medium text-brand">
-                  Hoàn {range.from}%
+                <span
+                  aria-hidden="true"
+                  className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-surface-muted text-lg font-extrabold text-foreground"
+                >
+                  {shop.name.charAt(0).toUpperCase()}
                 </span>
-                <span className="text-xs text-muted-foreground">Hạng Vàng: {range.upTo}%</span>
-              </Card>
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-[15px] font-bold text-foreground">{shop.name}</span>
+                  <span className="text-sm font-semibold tabular-nums text-money">
+                    Hoàn {range.from}%
+                  </span>
+                </span>
+              </div>
             );
           })}
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="how-it-works" className="bg-surface py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="text-center text-2xl font-bold text-foreground sm:text-3xl">
-            Chỉ 3 bước để nhận hoàn tiền
-          </h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-            {steps.map((step, i) => (
-              <div key={step.title} className="relative">
-                <span className="font-display block text-5xl font-light text-brand/30">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 text-lg font-semibold text-foreground">{step.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
-      <section id="faq" className="bg-surface py-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <h2 className="text-center text-2xl font-bold text-foreground sm:text-3xl">
-            Câu hỏi thường gặp
-          </h2>
-          <div className="mt-10 space-y-4">
+      <section id="faq" className="border-y border-border bg-surface">
+        <div className="mx-auto flex max-w-6xl flex-wrap gap-10 px-4 py-14 sm:px-6">
+          <div className="flex flex-1 basis-64 flex-col gap-3">
+            <h2 className="text-[28px] font-extrabold tracking-tight text-foreground">Hỏi nhanh</h2>
+            <p className="text-[15px] leading-relaxed text-muted-foreground">
+              Còn thắc mắc? Hỏi Heo Bỏ Ống ở góc phải — trả lời ngay, kể cả số dư của bạn.
+            </p>
+          </div>
+          <div className="flex min-w-0 flex-[999] basis-[34rem] flex-col gap-2.5">
             {faqs.map((faq) => (
               <details
                 key={faq.q}
-                className="group rounded-xl border border-border bg-background p-5 open:bg-brand-light/40"
+                className="group rounded-2xl border border-border bg-background open:bg-surface-muted"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-foreground">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-[18px] py-4 text-base font-semibold text-foreground [&::-webkit-details-marker]:hidden">
                   {faq.q}
-                  <span className="ml-4 text-muted-foreground transition-transform group-open:rotate-45">
-                    +
+                  <span
+                    aria-hidden="true"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-muted text-lg group-open:bg-surface"
+                  >
+                    <span className="group-open:hidden">+</span>
+                    <span className="hidden group-open:inline">−</span>
                   </span>
                 </summary>
-                <p className="mt-3 text-sm text-muted-foreground">{faq.a}</p>
+                <p className="px-[18px] pb-[18px] text-[15px] leading-relaxed text-muted-foreground">
+                  {faq.a}
+                </p>
               </details>
             ))}
           </div>

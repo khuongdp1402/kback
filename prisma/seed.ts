@@ -16,6 +16,8 @@ const shops = [
     baseUrl: "https://shopee.vn",
     description: "Hoàn tiền cho mọi đơn hàng trên Shopee, từ thời trang đến điện tử.",
     accessTradeCampaignId: "4751584435713464237",
+    settlementDaysMin: 75,
+    settlementDaysMax: 105,
   },
   {
     slug: "lazada",

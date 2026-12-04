@@ -1,4 +1,5 @@
 import type { ShopNetwork } from "@/app/generated/prisma/enums";
+import { settlementText } from "@/lib/legal";
 import { TIERS, tierInfo, type MembershipTier } from "@/lib/membership";
 
 /**
@@ -36,24 +37,6 @@ export function estimateCashbackVnd(orderAmount: number, baseRate: number, share
   return Math.floor(raw / 100) * 100;
 }
 
-/**
- * Typical time for the network to confirm an order (return window + reconciliation). These are
- * conservative estimates from docs/affiliate-network-strategy.md — always tell users the honest
- * range up front, since a longer-than-promised wait reads as "the app didn't pay me".
- */
-export const SETTLEMENT_DAYS: Record<ShopNetwork, { min: number; max: number }> = {
-  SHOPEE: { min: 30, max: 60 },
-  LAZADA: { min: 30, max: 60 },
-  TIKI: { min: 30, max: 45 },
-  TIKTOK: { min: 30, max: 60 },
-  SHOPEEFOOD: { min: 7, max: 30 },
-};
-
-export function settlementLabel(network: ShopNetwork) {
-  const { min, max } = SETTLEMENT_DAYS[network];
-  return `${min}–${max} ngày`;
-}
-
 /** Sample order values used to show "đơn X → hoàn Y" examples. */
 export const EXAMPLE_ORDER_AMOUNTS = [200_000, 500_000, 1_000_000];
 
@@ -66,12 +49,20 @@ export interface CashbackEstimate {
   /** % a top-tier member would receive — shown as the upgrade incentive. */
   topTierRate: number;
   tierLabel: string;
+  /** e.g. "Đối soát 75–105 ngày" (per shop) or the generic "Đối soát tuỳ sàn, thường 1–3 tháng". */
   settlement: string;
   examples: { orderAmount: number; cashback: number }[];
 }
 
 export function buildEstimate(
-  shop: { name: string; logoEmoji: string; network: ShopNetwork; cashbackRate: number },
+  shop: {
+    name: string;
+    logoEmoji: string;
+    network: ShopNetwork;
+    cashbackRate: number;
+    settlementDaysMin?: number | null;
+    settlementDaysMax?: number | null;
+  },
   shareRate: number,
   tierLabel: string,
 ): CashbackEstimate {
@@ -82,7 +73,7 @@ export function buildEstimate(
     userRate: userCashbackRate(shop.cashbackRate, shareRate),
     topTierRate: userCashbackRate(shop.cashbackRate, TOP_SHARE),
     tierLabel,
-    settlement: settlementLabel(shop.network),
+    settlement: settlementText(shop),
     examples: EXAMPLE_ORDER_AMOUNTS.map((orderAmount) => ({
       orderAmount,
       cashback: estimateCashbackVnd(orderAmount, shop.cashbackRate, shareRate),

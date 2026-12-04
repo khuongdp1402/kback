@@ -38,7 +38,7 @@ export default async function DealsPage({
         <div>
           <h1 className="text-2xl font-bold text-foreground">Deal hot</h1>
           <p className="text-sm text-muted-foreground">
-            Bé Heo chọn deal ngon mỗi ngày. Bấm “Mua & hoàn tiền” để nhận link hoàn tiền của riêng bạn.
+            Heo Bỏ Ống chọn deal ngon mỗi ngày. Bấm “Mua & hoàn tiền” để nhận link hoàn tiền của riêng bạn.
           </p>
         </div>
       </div>

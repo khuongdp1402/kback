@@ -45,7 +45,7 @@ export default async function DealPage({ params }: Props) {
           <div className="rounded-2xl bg-brand-light/60 p-4">
             <p className="font-display tabular-nums text-2xl font-semibold text-accent">Hoàn {deal.rateFrom}%</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Hạng Thành viên · lên tới {deal.rateUpTo}% ở hạng Vàng · tiền về ví sau {deal.settlement}
+              Mức hạng Thành viên · {deal.settlement} · tiền “chờ duyệt” có thể bị huỷ nếu sàn không xác nhận đơn
             </p>
           </div>
           <div className="flex gap-2">

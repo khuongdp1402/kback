@@ -159,7 +159,7 @@ async function handlePasteLink(chatId: number, text: string) {
   const { estimate } = result;
   const example = estimate.examples[1] ?? estimate.examples[0];
   const estimateLine = example
-    ? `Bạn được hoàn *${estimate.userRate}%* (hạng ${estimate.tierLabel}) — đơn ${formatVnd(example.orderAmount)} ≈ +${formatVnd(example.cashback)}.\nTiền về ví sau khi sàn xác nhận, thường ${estimate.settlement}.`
+    ? `Bạn được hoàn *${estimate.userRate}%* (hạng ${estimate.tierLabel}) — đơn ${formatVnd(example.orderAmount)} ≈ +${formatVnd(example.cashback)}.\nTiền về ví sau khi sàn xác nhận. ${estimate.settlement}.`
     : "";
 
   await sendTelegramMessage(

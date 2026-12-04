@@ -19,7 +19,7 @@ export function getChatResponder(): ChatResponder {
 export const CHAT_WELCOME = {
   replies: [
     {
-      text: "Chào bạn, mình là Bé Heo 🐷 Dán link sản phẩm vào đây, mình báo ngay bạn được hoàn bao nhiêu tiền!",
+      text: "Chào bạn, mình là Heo Bỏ Ống 🐷 Dán link sản phẩm vào đây, mình báo ngay bạn được hoàn bao nhiêu tiền!",
     },
   ],
   quickReplies: ["Hoàn bao nhiêu %?", "Bao lâu tiền về?", "Số dư của tôi", "Cách dùng KBack"],

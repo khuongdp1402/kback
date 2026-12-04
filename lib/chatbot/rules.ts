@@ -4,7 +4,8 @@ import { getWalletSummary } from "@/lib/wallet";
 import { getMembershipStatus } from "@/lib/membership";
 import { createAffiliateLinkForUser } from "@/lib/create-affiliate-link";
 import { estimateForUrl } from "@/lib/estimate-for-url";
-import { settlementLabel, userCashbackRate, NEW_MEMBER_SHARE } from "@/lib/cashback-rate";
+import { userCashbackRate, NEW_MEMBER_SHARE } from "@/lib/cashback-rate";
+import { settlementText } from "@/lib/legal";
 import { statusLabel } from "@/lib/transaction-status";
 import { MIN_PAYOUT_AMOUNT } from "@/lib/payout/request-payout";
 import { getAppPublicUrl } from "@/lib/telegram";
@@ -37,12 +38,12 @@ function absolute(url: string) {
 }
 
 const LOGIN_REPLY: ChatReply = {
-  text: "Bé Heo cần bạn đăng nhập để xem thông tin này nha 🐷",
+  text: "Heo Bỏ Ống cần bạn đăng nhập để xem thông tin này nha 🐷",
   link: { url: "/login", label: "Đăng nhập" },
 };
 
 /**
- * Rule-based "Bé Heo" responder: keyword intents in Vietnamese (with or without diacritics).
+ * Rule-based "Heo Bỏ Ống" responder: keyword intents in Vietnamese (with or without diacritics).
  * Deterministic and free — it never invents numbers, every figure comes from the same helpers
  * the rest of the app uses.
  */
@@ -86,14 +87,14 @@ export class RuleBasedResponder implements ChatResponder {
     if (/\b(chao|hello|hi|alo|hey)\b/.test(text) || text.length <= 2) {
       return result([
         {
-          text: "Chào bạn, mình là Bé Heo của KBack 🐷💰 Dán link sản phẩm Shopee, Lazada, Tiki vào đây, mình báo ngay bạn được hoàn bao nhiêu tiền!",
+          text: "Chào bạn, mình là Heo Bỏ Ống của KBack 🐷💰 Dán link sản phẩm Shopee, Lazada, Tiki vào đây, mình báo ngay bạn được hoàn bao nhiêu tiền!",
         },
       ]);
     }
 
     return result([
       {
-        text: "Bé Heo chưa hiểu câu này 😅 Bạn thử dán link sản phẩm, hoặc chọn một câu hỏi bên dưới nhé.",
+        text: "Heo Bỏ Ống chưa hiểu câu này 😅 Bạn thử dán link sản phẩm, hoặc chọn một câu hỏi bên dưới nhé.",
       },
     ]);
   }
@@ -192,8 +193,8 @@ export class RuleBasedResponder implements ChatResponder {
   }
 
   private async handleSettlement(): Promise<ChatResult> {
-    const shops = await prisma.shop.findMany({ select: { name: true, network: true }, orderBy: { name: "asc" } });
-    const lines = shops.map((s) => `• ${s.name}: ${settlementLabel(s.network)}`);
+    const shops = await prisma.shop.findMany({ select: { name: true, settlementDaysMin: true, settlementDaysMax: true }, orderBy: { name: "asc" } });
+    const lines = shops.map((s) => `• ${s.name}: ${settlementText(s)}`);
     return result(
       [
         {
@@ -254,7 +255,7 @@ export class RuleBasedResponder implements ChatResponder {
     return result(
       [
         {
-          text: "Chỉ 3 bước:\n1️⃣ Trong app Shopee/Lazada/Tiki: bấm Chia sẻ → Sao chép liên kết\n2️⃣ Dán vào KBack (hoặc gửi cho Bé Heo) → biết ngay được hoàn bao nhiêu\n3️⃣ Bấm Mua ngay, thanh toán như bình thường. Tiền hoàn về Ví khi sàn xác nhận đơn.",
+          text: "Chỉ 3 bước:\n1️⃣ Trong app Shopee/Lazada/Tiki: bấm Chia sẻ → Sao chép liên kết\n2️⃣ Dán vào KBack (hoặc gửi cho Heo Bỏ Ống) → biết ngay được hoàn bao nhiêu\n3️⃣ Bấm Mua ngay, thanh toán như bình thường. Tiền hoàn về Ví khi sàn xác nhận đơn.",
         },
       ],
       ["Hoàn bao nhiêu %?", "Bao lâu tiền về?", "Có mất phí không?"],

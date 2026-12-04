@@ -9,7 +9,7 @@ export function OPTIONS(request: Request) {
   return zaloPreflight(request);
 }
 
-/** "Bé Heo" chat inside the Zalo Mini App — same engine as the web widget. */
+/** "Heo Bỏ Ống" chat inside the Zalo Mini App — same engine as the web widget. */
 export async function POST(request: Request) {
   const user = await requireZaloUser(request);
   const key = user ? `chat:${user.id}` : `chat-ip:${getClientIp(request)}`;
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   if (!limit.allowed) {
     return zaloJson(
       request,
-      { error: "Bé Heo hơi mệt, bạn chờ vài giây rồi hỏi tiếp nhé." },
+      { error: "Heo Bỏ Ống hơi mệt, bạn chờ vài giây rồi hỏi tiếp nhé." },
       { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } },
     );
   }

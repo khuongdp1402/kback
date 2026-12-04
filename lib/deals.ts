@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getAppPublicUrl } from "@/lib/telegram";
-import { publicRateRange, settlementLabel } from "@/lib/cashback-rate";
+import { publicRateRange } from "@/lib/cashback-rate";
+import { settlementText } from "@/lib/legal";
 
 /**
  * Public "Deal hot" item. Deliberately excludes the merchant URL and the admin's
@@ -19,7 +20,7 @@ export interface DealItem {
   /** % the viewer gets at the new-member tier. */
   rateFrom: number;
   rateUpTo: number;
-  /** e.g. "30–60 ngày" until the cashback can be withdrawn. */
+  /** e.g. "Đối soát 75–105 ngày" (per shop). */
   settlement: string;
   publishedAt: string;
   shareUrl: string;
@@ -34,7 +35,14 @@ type DealRow = Awaited<ReturnType<typeof findDealRows>>[number];
 function findDealRows(where: { id?: string }, take: number, cursor?: string) {
   return prisma.product.findMany({
     where: { ...where, feedPublishedAt: { not: null } },
-    include: { shop: { select: { name: true, logoEmoji: true, cashbackRate: true, network: true } } },
+    include: { shop: { select: {
+          name: true,
+          logoEmoji: true,
+          cashbackRate: true,
+          network: true,
+          settlementDaysMin: true,
+          settlementDaysMax: true,
+        }, } },
     orderBy: [{ feedPublishedAt: "desc" }, { id: "desc" }],
     take,
     ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
@@ -53,7 +61,7 @@ function toDeal(p: DealRow): DealItem {
     shopEmoji: p.shop.logoEmoji,
     rateFrom: range.from,
     rateUpTo: range.upTo,
-    settlement: settlementLabel(p.shop.network),
+    settlement: settlementText(p.shop),
     publishedAt: (p.feedPublishedAt ?? p.createdAt).toISOString(),
     shareUrl: `${getAppPublicUrl()}/deals/${p.id}`,
   };

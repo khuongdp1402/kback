@@ -104,6 +104,10 @@ model Shop {
   /// Campaign/program id on the overriding network (e.g. Rentracks campaign id). AccessTrade
   /// keeps using accessTradeCampaignId above.
   affiliateCampaignId String?
+  /// Typical days for the network to confirm an order (shown as "Đối soát {min}–{max} ngày").
+  /// null = unknown, UI falls back to "tuỳ sàn, thường 1–3 tháng".
+  settlementDaysMin Int?
+  settlementDaysMax Int?
   createdAt     DateTime      @default(now())
   clicks        Click[]
   transactions  Transaction[]

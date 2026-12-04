@@ -4,7 +4,8 @@ import { Card } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
 import { PasteLinkForm } from "@/components/paste-link-form";
 import { getMembershipStatus } from "@/lib/membership";
-import { publicRateRange, settlementLabel, userCashbackRate } from "@/lib/cashback-rate";
+import { publicRateRange, userCashbackRate } from "@/lib/cashback-rate";
+import { settlementText } from "@/lib/legal";
 
 export default async function ShopsPage({
   searchParams,
@@ -79,7 +80,7 @@ export default async function ShopsPage({
               </div>
               <p className="mt-3 flex-1 text-sm text-muted-foreground">{shop.description}</p>
               <p className="mt-2 text-xs text-muted-foreground">
-                Tiền về ví sau {settlementLabel(shop.network)}
+                {settlementText(shop)}
                 {topRate > rate && ` · Hạng Vàng: ${topRate}%`}
               </p>
               <LinkButton

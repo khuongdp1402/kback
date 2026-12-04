@@ -1,4 +1,5 @@
 import { Logo } from "@/components/logo";
+import { LEGAL } from "@/lib/legal";
 
 export function SiteFooter() {
   return (
@@ -15,7 +16,6 @@ export function SiteFooter() {
           <div>
             <h3 className="text-sm font-semibold text-foreground">Sản phẩm</h3>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              <li><a href="#how-it-works" className="hover:text-foreground">Cách hoạt động</a></li>
               <li><a href="#shops" className="hover:text-foreground">Đối tác hoàn tiền</a></li>
               <li><a href="#faq" className="hover:text-foreground">Câu hỏi thường gặp</a></li>
             </ul>
@@ -36,9 +36,21 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-        <div className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} KBack. Đây là sản phẩm demo, không liên kết với bất kỳ
-          sàn TMĐT nào được đề cập.
+        <div className="mt-10 space-y-2 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
+          <p className="max-w-3xl">
+            KBack nhận hoa hồng tiếp thị liên kết khi bạn mua qua liên kết của chúng tôi và chia lại
+            một phần cho bạn. KBack không phải đối tác chính thức của Shopee, Lazada, Tiki, TikTok
+            Shop; tên thương hiệu thuộc về chủ sở hữu. Tiền hoàn chỉ được ghi nhận khi sàn xác nhận
+            đơn hợp lệ.
+          </p>
+          {LEGAL.entityName && (
+            <p>
+              {LEGAL.entityName}
+              {LEGAL.taxCode && ` · MST ${LEGAL.taxCode}`}
+              {LEGAL.address && ` · ${LEGAL.address}`}
+            </p>
+          )}
+          <p>© {new Date().getFullYear()} KBack</p>
         </div>
       </div>
     </footer>
