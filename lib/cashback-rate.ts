@@ -68,7 +68,7 @@ export function buildEstimate(
 ): CashbackEstimate {
   return {
     shopName: shop.name,
-    shopEmoji: shop.logoEmoji,
+    shopEmoji: shop.name.charAt(0).toUpperCase(),
     network: shop.network,
     userRate: userCashbackRate(shop.cashbackRate, shareRate),
     topTierRate: userCashbackRate(shop.cashbackRate, TOP_SHARE),

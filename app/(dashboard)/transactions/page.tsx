@@ -43,7 +43,6 @@ export default async function TransactionsPage() {
                   <th className="px-4 py-3 font-medium">Shop</th>
                   <th className="px-4 py-3 font-medium">Ngày</th>
                   <th className="px-4 py-3 font-medium">Giá trị đơn</th>
-                  <th className="px-4 py-3 font-medium">Hoa hồng gốc</th>
                   <th className="px-4 py-3 font-medium">Hoàn tiền</th>
                   <th className="px-4 py-3 font-medium">Trạng thái</th>
                 </tr>
@@ -53,16 +52,13 @@ export default async function TransactionsPage() {
                   <tr key={tx.id}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <span>{tx.shop.logoEmoji}</span>
+                        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-light text-xs font-bold text-brand">{tx.shop.name.charAt(0).toUpperCase()}</span>
                         <span className="font-medium text-foreground">{tx.shop.name}</span>
                       </div>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">{formatDate(tx.createdAt)}</td>
                     <td className="font-display tabular-nums px-4 py-3 text-foreground">
                       {formatVnd(tx.orderAmount)}
-                    </td>
-                    <td className="font-display tabular-nums px-4 py-3 text-muted-foreground">
-                      {formatVnd(tx.baseCashbackAmount)}
                     </td>
                     <td className="px-4 py-3">
                       <p className="font-display tabular-nums font-medium text-brand">

@@ -116,3 +116,22 @@ Hướng **lai**: khung điều hướng native, nội dung là web đã đổi 
 4. Zalo: tokens, tab, home, stats + API → `npm run typecheck`, `vite build`.
 5. Mobile lai → tsc, expo-doctor, expo export.
 6. Rà soát nội dung tuân thủ (grep "Bé Heo", "lên tới", emoji logo sàn) và chạy lại toàn bộ kiểm tra.
+
+## Còn lại (sau triển khai)
+
+**Cần người kiểm tra bằng mắt** (chưa có trình duyệt trong quá trình triển khai): từng màn so với artboard ở sáng/tối, 390px và 1280px (web landing, stats, dashboard; Zalo home/stats; mobile home/stats).
+
+**Chưa làm / chờ bên ngoài**
+- DB local chưa áp dụng migration (`prisma migrate status` báo chưa apply, gồm `shop_settlement_days`); cần `migrate deploy` + seed rồi kiểm tra thực tế trang có dữ liệu.
+- Push notification và iOS Share Extension: hoãn.
+- Thông tin pháp nhân: điền các biến `LEGAL_*` (tên, MST, địa chỉ) để footer/Zalo hiển thị.
+
+**Minor đã hoãn (mỗi dòng một task)**
+- Task 1: `--font-sans` tự tham chiếu trong @theme (đổi tên biến next/font); theme toggle chưa đồng bộ giữa các tab.
+- Task 2: Mascot vuông bị letterbox ~17%; drop-shadow hồng ở landing cũ; logo.tsx trùng glyph heo, regex strip `<svg>` ở render-icons.
+- Task 3: test tuần dùng map-override hack, thiếu test 23:30→"20h", tháng Jan→Dec và Feb nhuận.
+- Task 4: cột chart không bo đỉnh khi pending=0; thiếu role=img/aria; dashboard chạy full getCommissionStats cho một số; legend pending gradient vs chấm phẳng.
+- Task 5: teaser key đặt trước khi hiện (StrictMode dev); "Xem ưu đãi →" khác artboard; FAQ đầu chưa mở sẵn; format select ở lib/deals.ts; rateUpTo còn trong API công khai.
+- Task 6: home lặp chữ đối soát của EstimateCard; stats thiếu guard response cũ; link pháp lý chỉ hiện sau khi load me; lưới shop từ deals trang 1; FAB có thể che hàng cuối; API_BASE trùng ở open-link.ts.
+- Task 7: mở cùng link hai lần không reload, pull-to-refresh gửi lại ?paste; icon deals đã chọn mất chấm; bottomOffset cứng 72; splash key ở top-level.
+- Task 8: emoji sàn đã thay bằng ô chữ cái ở UI khách; cột "Hoa hồng gốc" đã bỏ khỏi /transactions; các trường `shopEmoji`/`logoEmoji` trong API giữ tên cũ nhưng nay chứa chữ cái (nên đổi tên thành `shopInitial`).

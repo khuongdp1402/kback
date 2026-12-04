@@ -87,7 +87,7 @@ export function PasteLinkForm({ mode = "auth", initialUrl = "" }: PasteLinkFormP
     setResult({
       trackedUrl: finalUrl,
       shopName: data.shop?.name ?? "",
-      shopEmoji: data.shop?.logoEmoji ?? "🛍️",
+      shopEmoji: data.shop?.name?.charAt(0).toUpperCase() ?? "K",
     });
   }
 

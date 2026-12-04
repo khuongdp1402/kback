@@ -44,7 +44,7 @@ export async function GET(request: Request) {
     transactions: transactions.map((tx) => ({
       id: tx.id,
       shopName: tx.shop.name,
-      shopEmoji: tx.shop.logoEmoji,
+      shopEmoji: tx.shop.name.charAt(0).toUpperCase(),
       orderAmount: tx.orderAmount,
       cashbackAmount: tx.cashbackAmount,
       status: tx.status,

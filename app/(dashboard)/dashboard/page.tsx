@@ -119,8 +119,8 @@ export default async function DashboardPage({
               href={`/api/affiliate/redirect/${shop.slug}`}
               className="flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface p-3 text-center transition-shadow hover:shadow-md"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-light text-2xl">
-                {shop.logoEmoji}
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-light text-xl font-bold text-brand">
+                {shop.name.charAt(0).toUpperCase()}
               </span>
               <span className="text-xs font-semibold text-foreground">{shop.name}</span>
               <span className="font-display tabular-nums text-xs font-semibold text-brand">
@@ -172,7 +172,7 @@ export default async function DashboardPage({
             {recentTransactions.map((tx) => (
               <div key={tx.id} className="flex items-center justify-between gap-4 p-4">
                 <div className="flex items-center gap-3">
-                  <span className="text-xl">{tx.shop.logoEmoji}</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-light text-sm font-bold text-brand">{tx.shop.name.charAt(0).toUpperCase()}</span>
                   <div>
                     <p className="text-sm font-medium text-foreground">{tx.shop.name}</p>
                     <p className="text-xs text-muted-foreground">{formatDate(tx.createdAt)}</p>

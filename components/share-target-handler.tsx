@@ -35,7 +35,7 @@ export function ShareTargetHandler({ sharedUrl }: { sharedUrl: string | null }) 
           setResult({
             trackedUrl: data.trackedUrl,
             shopName: data.shop?.name ?? "Sàn TMĐT",
-            shopEmoji: data.shop?.logoEmoji ?? "🛍️",
+            shopEmoji: data.shop?.name?.charAt(0).toUpperCase() ?? "K",
           });
         }
       } catch {

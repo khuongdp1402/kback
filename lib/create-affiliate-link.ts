@@ -85,7 +85,7 @@ export async function createAffiliateLinkForUser(
     ok: true,
     trackedUrl,
     shopName: shop.name,
-    shopEmoji: shop.logoEmoji,
+    shopEmoji: shop.name.charAt(0).toUpperCase(),
     estimate: buildEstimate(shop, membership.shareRate, membership.label),
   };
 }

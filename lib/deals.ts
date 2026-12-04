@@ -58,7 +58,7 @@ function toDeal(p: DealRow): DealItem {
     imageUrl: absolute(p.imageUrl),
     note: p.feedNote,
     shopName: p.shop.name,
-    shopEmoji: p.shop.logoEmoji,
+    shopEmoji: p.shop.name.charAt(0).toUpperCase(),
     rateFrom: range.from,
     rateUpTo: range.upTo,
     settlement: settlementText(p.shop),

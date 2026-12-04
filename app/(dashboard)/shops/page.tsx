@@ -67,8 +67,8 @@ export default async function ShopsPage({
           return (
             <Card key={shop.id} className="flex flex-col p-5 transition-shadow hover:shadow-md">
               <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-light text-2xl">
-                  {shop.logoEmoji}
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-light text-xl font-bold text-brand">
+                  {shop.name.charAt(0).toUpperCase()}
                 </span>
                 <div>
                   <p className="font-semibold text-foreground">{shop.name}</p>

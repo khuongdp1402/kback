@@ -1,7 +1,7 @@
 import { Box, Text } from "zmp-ui";
 import { formatVnd, type CashbackEstimate } from "../lib/api";
 
-/** "Bạn được hoàn X% — đơn 500k ≈ +11k — về ví sau 30–60 ngày": the honest promise, in VND. */
+/** "Bạn được hoàn X% — đơn 500k ≈ +11k — về ví sau thời gian đối soát của sàn": the honest promise, in VND. */
 export function EstimateCard({ estimate }: { estimate: CashbackEstimate }) {
   return (
     <Box className="kb-card kb-estimate">
