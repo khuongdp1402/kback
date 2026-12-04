@@ -82,3 +82,9 @@ export async function readClipboardUrl(): Promise<string | null> {
     return null;
   }
 }
+
+/** Opens a KBack web page (Điều khoản, Chính sách bảo mật…) in the Zalo webview. */
+export async function openKbackPage(path: string) {
+  const base = (import.meta.env.VITE_KBACK_API_URL || "https://kback.store").replace(/\/+$/, "");
+  await openTrackedLink(`${base}${path}`);
+}

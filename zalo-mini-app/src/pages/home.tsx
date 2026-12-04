@@ -1,22 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Box, Button, Input, Page, Text, useSnackbar } from "zmp-ui";
-import { api, ApiError, type CashbackEstimate } from "../lib/api";
+import { api, ApiError, formatVnd, type CashbackEstimate, type MeResponse } from "../lib/api";
 import { copyText, openInBrowser, openTrackedLink, readClipboardUrl } from "../lib/open-link";
 import { EstimateCard } from "../components/estimate-card";
-import { Mascot } from "../components/mascot";
-
-const STEPS = [
-  "Trong Shopee/Lazada/Tiki, bấm Chia sẻ → Sao chép liên kết sản phẩm.",
-  "Mở KBack trong Zalo, dán link — biết ngay được hoàn bao nhiêu tiền.",
-  "Bấm “Mua ngay” và thanh toán như bình thường. Đơn hiện trong Ví ở trạng thái chờ xác nhận.",
-];
 
 export default function HomePage() {
   const { openSnackbar } = useSnackbar();
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const [me, setMe] = useState<MeResponse | null>(null);
+  const [shops, setShops] = useState<{ name: string; rate: number }[]>([]);
   const [result, setResult] = useState<{ trackedUrl: string; estimate: CashbackEstimate } | null>(null);
+
+  useEffect(() => {
+    api.me().then(setMe).catch(() => undefined);
+    api
+      .deals()
+      .then((d) => {
+        const seen = new Map<string, number>();
+        for (const it of d.items) if (!seen.has(it.shopName)) seen.set(it.shopName, it.rateFrom);
+        setShops([...seen].slice(0, 8).map(([name, rate]) => ({ name, rate })));
+      })
+      .catch(() => undefined);
+  }, []);
 
   async function handleCreate(targetUrl = url) {
     if (!targetUrl.trim()) {
@@ -54,21 +63,29 @@ export default function HomePage() {
 
   return (
     <Page className="kb-page">
-      <Box className="kb-hero kb-hero-row">
-        <span className="kb-mascot-badge">
-          <Mascot size={52} title="" />
-        </span>
-        <Box>
-          <Text.Title size="large" className="kb-hero-title">
-            Dán link, biết ngay được hoàn bao nhiêu
-          </Text.Title>
-          <Text size="small" className="kb-hero-sub">
-            Shopee · Lazada · Tiki · ShopeeFood — giá không đổi.
-          </Text>
-        </Box>
-      </Box>
+      {me && (
+        <div className="kb-balance">
+          <Box flex justifyContent="space-between" alignItems="center">
+            <span className="kb-balance-sub">Chào {me.user.name}</span>
+            <span className="kb-pill">Hạng {me.membership.label}</span>
+          </Box>
+          <Box flex justifyContent="space-between" alignItems="flex-end" className="kb-mt8">
+            <div>
+              <div className="kb-balance-sub">Số dư rút được</div>
+              <div className="kb-balance-amount">{formatVnd(me.wallet.availableBalance)}</div>
+              <div className="kb-balance-pending">+{formatVnd(me.wallet.pendingBalance)} đang chờ duyệt</div>
+            </div>
+            <button type="button" className="kb-btn-small" onClick={() => navigate("/wallet")}>
+              Xem ví
+            </button>
+          </Box>
+        </div>
+      )}
 
       <Box className="kb-card">
+        <Text.Title size="small" className="kb-mt8">
+          Dán link để nhận hoàn tiền
+        </Text.Title>
         <Input
           label="Link sản phẩm"
           placeholder="https://shopee.vn/..."
@@ -93,7 +110,7 @@ export default function HomePage() {
           <EstimateCard estimate={result.estimate} />
           <Box className="kb-card">
             <Button fullWidth onClick={() => void openTrackedLink(result.trackedUrl)}>
-              Mua ngay & nhận hoàn tiền
+              Mua qua KBack
             </Button>
             <Box className="kb-actions">
               <Button fullWidth variant="secondary" onClick={() => void openInBrowser(result.trackedUrl)}>
@@ -104,6 +121,9 @@ export default function HomePage() {
               </Button>
             </Box>
             <Text size="xSmall" className="kb-muted kb-mt8">
+              Ước tính theo hạng của bạn; số cuối cùng do sàn xác nhận sau. {result.estimate.settlement}.
+            </Text>
+            <Text size="xSmall" className="kb-muted kb-mt8">
               Lưu ý: hoàn tiền chỉ được ghi nhận khi bạn thanh toán ngay sau khi mở link này, không
               mở link sản phẩm khác xen giữa.
             </Text>
@@ -111,16 +131,27 @@ export default function HomePage() {
         </>
       )}
 
-      <Box className="kb-card">
-        <Text.Title size="small">Cách nhận hoàn tiền</Text.Title>
-        <ol className="kb-steps">
-          {STEPS.map((s) => (
-            <li key={s}>
-              <Text size="small">{s}</Text>
-            </li>
-          ))}
-        </ol>
-      </Box>
+      {shops.length > 0 && (
+        <>
+          <Box flex justifyContent="space-between" alignItems="center" className="kb-section-title">
+            <span>Cửa hàng</span>
+            <button type="button" className="kb-link" onClick={() => navigate("/deals")}>
+              Tất cả
+            </button>
+          </Box>
+          <div className="kb-shop-grid">
+            {shops.map((s) => (
+              <button key={s.name} type="button" className="kb-shop-tile" onClick={() => navigate("/deals")}>
+                <span className="kb-letter kb-letter-sm">{s.name.charAt(0).toUpperCase()}</span>
+                <span>{s.name}</span>
+                <span className="kb-money" style={{ fontSize: 11 }}>
+                  Hoàn {s.rate}%
+                </span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
     </Page>
   );
 }

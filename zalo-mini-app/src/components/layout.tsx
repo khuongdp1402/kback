@@ -1,10 +1,13 @@
 import { Route } from "react-router-dom";
-import { AnimationRoutes, App, BottomNavigation, Box, Button, Icon, SnackbarProvider, Spinner, Text, ZMPRouter } from "zmp-ui";
+import { AnimationRoutes, App, BottomNavigation, Box, Button, SnackbarProvider, Spinner, Text, ZMPRouter } from "zmp-ui";
 import { SessionProvider, useSession } from "../lib/session";
 import HomePage from "../pages/home";
 import WalletPage from "../pages/wallet";
 import ChatPage from "../pages/chat";
 import DealsPage from "../pages/deals";
+import StatsPage from "../pages/stats";
+import { Icon } from "./icons";
+import { ChatFab } from "./chat-fab";
 import { Mascot } from "./mascot";
 
 function Gate() {
@@ -41,32 +44,14 @@ function Gate() {
         <Route path="/wallet" element={<WalletPage />} />
         <Route path="/chat" element={<ChatPage />} />
         <Route path="/deals" element={<DealsPage />} />
+        <Route path="/stats" element={<StatsPage />} />
       </AnimationRoutes>
+      <ChatFab />
       <BottomNavigation fixed>
-        <BottomNavigation.Item
-          key="home"
-          label="Dán link"
-          icon={<Icon icon="zi-link" />}
-          linkTo="/"
-        />
-        <BottomNavigation.Item
-          key="deals"
-          label="Deal hot"
-          icon={<Icon icon="zi-star" />}
-          linkTo="/deals"
-        />
-        <BottomNavigation.Item
-          key="chat"
-          label="Hỏi Bé Heo"
-          icon={<Icon icon="zi-chat" />}
-          linkTo="/chat"
-        />
-        <BottomNavigation.Item
-          key="wallet"
-          label="Ví"
-          icon={<Icon icon="zi-inbox" />}
-          linkTo="/wallet"
-        />
+        <BottomNavigation.Item key="home" label="Trang chủ" icon={<Icon name="home" />} linkTo="/" />
+        <BottomNavigation.Item key="deals" label="Ưu đãi" icon={<Icon name="deals" />} linkTo="/deals" />
+        <BottomNavigation.Item key="stats" label="Thống kê" icon={<Icon name="stats" />} linkTo="/stats" />
+        <BottomNavigation.Item key="wallet" label="Ví" icon={<Icon name="wallet" />} linkTo="/wallet" />
       </BottomNavigation>
     </>
   );

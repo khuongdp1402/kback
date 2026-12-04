@@ -8,7 +8,7 @@ import { Mascot } from "../components/mascot";
 type Message = { id: number; from: "bot" | "user"; reply: ChatReply };
 
 const WELCOME: ChatReply = {
-  text: "Chào bạn, mình là Bé Heo 🐷 Dán link sản phẩm vào đây, mình báo ngay bạn được hoàn bao nhiêu tiền!",
+  text: "Chào bạn, mình là Heo Bỏ Ống 🐷 Dán link sản phẩm vào đây, mình báo ngay bạn được hoàn bao nhiêu tiền!",
 };
 const DEFAULT_CHIPS = ["Hoàn bao nhiêu %?", "Bao lâu tiền về?", "Số dư của tôi", "Cách dùng KBack"];
 
@@ -40,7 +40,7 @@ export default function ChatPage() {
       setMessages((m) => [...m, ...result.replies.map((reply) => ({ id: nextId++, from: "bot" as const, reply }))]);
       setChips(result.quickReplies.length > 0 ? result.quickReplies : DEFAULT_CHIPS);
     } catch (err) {
-      const text = err instanceof ApiError ? err.message : "Bé Heo đang bận, bạn thử lại sau nhé.";
+      const text = err instanceof ApiError ? err.message : "Heo Bỏ Ống đang bận, bạn thử lại sau nhé.";
       setMessages((m) => [...m, { id: nextId++, from: "bot", reply: { text } }]);
     } finally {
       setSending(false);
@@ -93,7 +93,7 @@ export default function ChatPage() {
         {sending && (
           <div className="kb-msg-row">
             <Mascot size={28} withCoin={false} title="" />
-            <div className="kb-msg kb-msg-bot kb-muted">Bé Heo đang trả lời…</div>
+            <div className="kb-msg kb-msg-bot kb-muted">Heo Bỏ Ống đang trả lời…</div>
           </div>
         )}
       </div>
@@ -110,7 +110,7 @@ export default function ChatPage() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Hỏi Bé Heo hoặc dán link…"
+          placeholder="Hỏi Heo Bỏ Ống hoặc dán link…"
           maxLength={1000}
           enterKeyHint="send"
         />

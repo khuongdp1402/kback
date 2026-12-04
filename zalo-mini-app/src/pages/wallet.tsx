@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { Box, Button, Input, Page, Select, Spinner, Text, useSnackbar } from "zmp-ui";
 import { api, ApiError, formatVnd, type MeResponse } from "../lib/api";
+import { openKbackPage } from "../lib/open-link";
+import { currentTheme, applyTheme, type Theme } from "../lib/theme";
 import { NotificationsCard } from "../components/notifications-card";
 
 const BANKS = ["Vietcombank", "Techcombank", "BIDV", "VietinBank", "MB Bank", "ACB", "VPBank", "Sacombank", "TPBank", "Agribank"];
@@ -28,6 +30,7 @@ export default function WalletPage() {
   const [accountNumber, setAccountNumber] = useState("");
   const [accountName, setAccountName] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [theme, setTheme] = useState<Theme>(currentTheme());
 
   const load = useCallback(() => {
     setLoadError(null);
@@ -180,6 +183,20 @@ export default function WalletPage() {
       <NotificationsCard />
 
       <Box className="kb-card">
+        <Button
+          fullWidth
+          variant="secondary"
+          onClick={() => {
+            const next: Theme = theme === "dark" ? "light" : "dark";
+            applyTheme(next);
+            setTheme(next);
+          }}
+        >
+          {theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+        </Button>
+      </Box>
+
+      <Box className="kb-card">
         <Text.Title size="small">Đơn hàng hoàn tiền</Text.Title>
         {data.transactions.length === 0 ? (
           <Text size="small" className="kb-muted kb-mt8">
@@ -228,6 +245,14 @@ export default function WalletPage() {
           ))}
         </Box>
       )}
+      <Box flex justifyContent="center" className="kb-row-gap">
+        <button type="button" className="kb-link" onClick={() => void openKbackPage("/dieu-khoan")}>
+          Điều khoản
+        </button>
+        <button type="button" className="kb-link" onClick={() => void openKbackPage("/chinh-sach-bao-mat")}>
+          Chính sách bảo mật
+        </button>
+      </Box>
     </Page>
   );
 }

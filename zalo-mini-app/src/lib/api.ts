@@ -54,10 +54,34 @@ export interface DealItem {
   shopName: string;
   shopEmoji: string;
   rateFrom: number;
-  rateUpTo: number;
   settlement: string;
   publishedAt: string;
   shareUrl: string;
+}
+
+export type StatsPeriod = "day" | "week" | "month" | "year" | "all";
+
+/** Mirrors GET /api/zalo/stats (CommissionStats & { recent }, dates as ISO strings). */
+export interface StatsResponse {
+  period: StatsPeriod;
+  from: string;
+  to: string;
+  total: number;
+  confirmed: number;
+  pending: number;
+  cancelled: number;
+  orderCount: number;
+  changePct: number | null;
+  buckets: { label: string; confirmed: number; pending: number }[];
+  byShop: { shopId: string; name: string; amount: number }[];
+  recent: {
+    id: string;
+    shopName: string;
+    orderAmount: number;
+    cashbackAmount: number;
+    status: string;
+    createdAt: string;
+  }[];
 }
 
 export interface NotificationItem {
@@ -154,6 +178,7 @@ export const api = {
       "/api/zalo/paste-link",
       { method: "POST", body: { url } },
     ),
+  stats: (period: StatsPeriod) => request<StatsResponse>(`/api/zalo/stats?period=${period}`),
   me: () => request<MeResponse>("/api/zalo/me"),
   payout: (body: { amount: number; bankName: string; bankAccountNumber: string; bankAccountName: string }) =>
     request<{ payoutRequest: { id: string; status: string } }>("/api/zalo/payout", { method: "POST", body }),

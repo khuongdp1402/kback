@@ -40,7 +40,7 @@ export function NotificationsCard() {
     setEnabled(allowed);
     setAsking(false);
     openSnackbar({
-      text: allowed ? "Đã bật thông báo — Bé Heo sẽ báo khi tiền về 🐷" : "Chưa bật được thông báo (chỉ hoạt động trong Zalo)",
+      text: allowed ? "Đã bật thông báo — Heo Bỏ Ống sẽ báo khi tiền về 🐷" : "Chưa bật được thông báo (chỉ hoạt động trong Zalo)",
       type: allowed ? "success" : "warning",
     });
   }

@@ -2,8 +2,8 @@
   "app": {
     "title": "KBack - Hoàn tiền mua sắm",
     "headerTitle": "KBack",
-    "headerColor": "#d6336c",
-    "textColor": "white",
+    "headerColor": "#FCC988",
+    "textColor": "black",
     "leftButton": "back",
     "statusBar": "normal",
     "actionBarHidden": false,
