@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getCommissionStats, parsePeriod, type StatsPeriod } from "@/lib/stats/commission-stats";
-import { formatVnd, formatDate } from "@/lib/format";
+import { formatVnd, formatDate, shopInitial } from "@/lib/format";
 import { statusLabel, statusTone } from "@/lib/transaction-status";
 import { Badge } from "@/components/ui/card";
 import { Mascot } from "@/components/mascot";
@@ -136,7 +136,7 @@ export default async function StatsPage({
               {stats.recent.map((tx) => (
                 <div key={tx.id} className="flex items-center gap-3 border-b border-border py-2.5 last:border-b-0">
                   <span className="flex h-[38px] w-[38px] items-center justify-center rounded-xl bg-surface-muted font-extrabold text-foreground">
-                    {tx.shopName.charAt(0).toUpperCase()}
+                    {shopInitial(tx.shopName)}
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-sm font-semibold text-foreground">

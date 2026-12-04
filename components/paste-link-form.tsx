@@ -1,4 +1,5 @@
 "use client";
+import { ShopTile } from "@/components/shop-tile";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -49,7 +50,7 @@ export function PasteLinkForm({ mode = "auth", initialUrl = "" }: PasteLinkFormP
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [estimate, setEstimate] = useState<CashbackEstimate | null>(null);
-  const [result, setResult] = useState<{ trackedUrl: string; shopName: string; shopEmoji: string } | null>(
+  const [result, setResult] = useState<{ trackedUrl: string; shopName: string } | null>(
     null,
   );
   const autoSubmitted = useRef(false);
@@ -87,7 +88,6 @@ export function PasteLinkForm({ mode = "auth", initialUrl = "" }: PasteLinkFormP
     setResult({
       trackedUrl: finalUrl,
       shopName: data.shop?.name ?? "",
-      shopEmoji: data.shop?.name?.charAt(0).toUpperCase() ?? "K",
     });
   }
 
@@ -154,7 +154,7 @@ export function PasteLinkForm({ mode = "auth", initialUrl = "" }: PasteLinkFormP
       {mode === "public" && estimate && (
         <div className="mt-4 space-y-3 rounded-xl border border-brand/20 bg-brand-light/60 p-4.5 text-left shadow-xs">
           <div className="flex items-center gap-2">
-            <span className="text-xl">{estimate.shopEmoji}</span>
+            <ShopTile name={estimate.shopName} size="lg" />
             <p className="text-sm font-semibold text-brand-dark">
               KBack nhận hoàn tiền cho sản phẩm {estimate.shopName} này
             </p>
@@ -172,7 +172,7 @@ export function PasteLinkForm({ mode = "auth", initialUrl = "" }: PasteLinkFormP
       {result && (
         <div className="mt-4 rounded-xl border border-brand/20 bg-brand-light/60 p-4.5 shadow-xs">
           <div className="flex items-center gap-2">
-            <span className="text-xl">{result.shopEmoji}</span>
+            <ShopTile name={result.shopName} size="lg" />
             <p className="text-sm font-semibold text-brand-dark">
               Đã tạo liên kết thành công cho sàn {result.shopName}!
             </p>

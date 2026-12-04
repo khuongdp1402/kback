@@ -88,7 +88,7 @@ export default function DealsPage() {
             <div className="kb-deal-img">
               <img src={deal.imageUrl} alt={deal.name} loading="lazy" />
               <span className="kb-deal-shop">
-                {deal.shopEmoji} {deal.shopName}
+                {deal.shopName}
               </span>
             </div>
             <div className="kb-deal-body">

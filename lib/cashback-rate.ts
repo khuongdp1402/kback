@@ -1,3 +1,4 @@
+import { shopInitial } from "./format";
 import type { ShopNetwork } from "@/app/generated/prisma/enums";
 import { settlementText } from "@/lib/legal";
 import { TIERS, tierInfo, type MembershipTier } from "@/lib/membership";
@@ -42,7 +43,7 @@ export const EXAMPLE_ORDER_AMOUNTS = [200_000, 500_000, 1_000_000];
 
 export interface CashbackEstimate {
   shopName: string;
-  shopEmoji: string;
+  shopInitial: string;
   network: ShopNetwork;
   /** % of order value this user receives at their current tier. */
   userRate: number;
@@ -57,7 +58,6 @@ export interface CashbackEstimate {
 export function buildEstimate(
   shop: {
     name: string;
-    logoEmoji: string;
     network: ShopNetwork;
     cashbackRate: number;
     settlementDaysMin?: number | null;
@@ -68,7 +68,7 @@ export function buildEstimate(
 ): CashbackEstimate {
   return {
     shopName: shop.name,
-    shopEmoji: shop.name.charAt(0).toUpperCase(),
+    shopInitial: shopInitial(shop.name),
     network: shop.network,
     userRate: userCashbackRate(shop.cashbackRate, shareRate),
     topTierRate: userCashbackRate(shop.cashbackRate, TOP_SHARE),

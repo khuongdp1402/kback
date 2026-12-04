@@ -37,7 +37,7 @@ export default async function DealPage({ params }: Props) {
         </div>
         <div className="flex flex-col gap-3">
           <p className="text-sm text-muted-foreground">
-            {deal.shopEmoji} {deal.shopName}
+            {deal.shopName}
           </p>
           <h1 className="text-2xl font-bold text-foreground">{deal.name}</h1>
           {deal.note && <p className="font-semibold text-brand">{deal.note}</p>}

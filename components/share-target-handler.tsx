@@ -11,7 +11,6 @@ export function ShareTargetHandler({ sharedUrl }: { sharedUrl: string | null }) 
   const [result, setResult] = useState<{
     trackedUrl: string;
     shopName: string;
-    shopEmoji: string;
   } | null>(null);
 
   useEffect(() => {
@@ -35,7 +34,6 @@ export function ShareTargetHandler({ sharedUrl }: { sharedUrl: string | null }) 
           setResult({
             trackedUrl: data.trackedUrl,
             shopName: data.shop?.name ?? "Sàn TMĐT",
-            shopEmoji: data.shop?.name?.charAt(0).toUpperCase() ?? "K",
           });
         }
       } catch {
@@ -87,7 +85,7 @@ export function ShareTargetHandler({ sharedUrl }: { sharedUrl: string | null }) 
       {result && (
         <div className="mt-5 space-y-4">
           <p className="text-sm font-medium text-foreground">
-            {result.shopEmoji} Đã kích hoạt hoàn tiền cho <strong>{result.shopName}</strong>!
+            Đã kích hoạt hoàn tiền cho <strong>{result.shopName}</strong>!
           </p>
           <a
             href={result.trackedUrl}

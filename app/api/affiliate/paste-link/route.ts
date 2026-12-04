@@ -44,7 +44,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     trackedUrl: result.trackedUrl,
-    shop: { name: result.shopName, logoEmoji: result.shopEmoji },
+    shop: { name: result.shopName },
     estimate: result.estimate,
   });
 }

@@ -16,7 +16,6 @@ export interface DealItem {
   imageUrl: string;
   note: string;
   shopName: string;
-  shopEmoji: string;
   /** % the viewer gets at the new-member tier. */
   rateFrom: number;
   rateUpTo: number;
@@ -37,7 +36,6 @@ function findDealRows(where: { id?: string }, take: number, cursor?: string) {
     where: { ...where, feedPublishedAt: { not: null } },
     include: { shop: { select: {
           name: true,
-          logoEmoji: true,
           cashbackRate: true,
           network: true,
           settlementDaysMin: true,
@@ -58,7 +56,6 @@ function toDeal(p: DealRow): DealItem {
     imageUrl: absolute(p.imageUrl),
     note: p.feedNote,
     shopName: p.shop.name,
-    shopEmoji: p.shop.name.charAt(0).toUpperCase(),
     rateFrom: range.from,
     rateUpTo: range.upTo,
     settlement: settlementText(p.shop),

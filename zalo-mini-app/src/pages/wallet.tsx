@@ -206,7 +206,7 @@ export default function WalletPage() {
           data.transactions.map((tx) => (
             <Box key={tx.id} flex justifyContent="space-between" alignItems="center" className="kb-list-row">
               <Box flex alignItems="center" className="kb-row-gap">
-                <span className="kb-emoji">{tx.shopEmoji}</span>
+                <span className="kb-letter kb-letter-sm">{tx.shopInitial}</span>
                 <Box>
                   <Text size="small" bold>
                     {tx.shopName}

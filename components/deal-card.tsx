@@ -14,7 +14,7 @@ export function DealCard({ deal, priority = false }: { deal: DealItem; priority?
           className="h-full w-full object-cover"
         />
         <span className="absolute left-2 top-2 rounded-full bg-surface/95 px-2 py-0.5 text-xs font-semibold text-foreground shadow-sm">
-          {deal.shopEmoji} {deal.shopName}
+          {deal.shopName}
         </span>
       </Link>
       <div className="flex flex-1 flex-col gap-1.5 p-3">

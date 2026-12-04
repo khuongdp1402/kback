@@ -164,7 +164,7 @@ async function handlePasteLink(chatId: number, text: string) {
 
   await sendTelegramMessage(
     chatId,
-    `${result.shopEmoji} Đã nhận diện *${result.shopName}*!\n\n${estimateLine}\n\nMua qua link này để nhận hoàn tiền:\n${result.trackedUrl}`,
+    `Đã nhận diện *${result.shopName}*!\n\n${estimateLine}\n\nMua qua link này để nhận hoàn tiền:\n${result.trackedUrl}`,
     { disableWebPagePreview: true },
   );
 }

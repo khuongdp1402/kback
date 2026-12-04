@@ -16,3 +16,9 @@ export function formatDate(date: Date | string): string {
     minute: "2-digit",
   }).format(d);
 }
+
+/** First letter of a shop name, uppercased, for letter tiles (never a brand logo/emoji). */
+export function shopInitial(name: string | null | undefined): string {
+  const c = (name ?? "").trim().charAt(0).toUpperCase();
+  return c || "K";
+}

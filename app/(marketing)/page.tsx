@@ -4,7 +4,7 @@ import { Icon } from "@/components/icons";
 import { Mascot } from "@/components/mascot";
 import { PasteLinkForm } from "@/components/paste-link-form";
 import { prisma } from "@/lib/prisma";
-import { formatVnd } from "@/lib/format";
+import { formatVnd, shopInitial } from "@/lib/format";
 import { estimateCashbackVnd, NEW_MEMBER_SHARE, publicRateRange } from "@/lib/cashback-rate";
 
 const faqs = [
@@ -29,21 +29,21 @@ const faqs = [
 export const revalidate = 300;
 
 const FALLBACK_SHOPS = [
-  { id: "shopee", name: "Shopee", logoEmoji: "🛒", cashbackRate: 1.8 },
-  { id: "lazada", name: "Lazada", logoEmoji: "🛍️", cashbackRate: 3.8 },
-  { id: "tiki", name: "Tiki", logoEmoji: "📚", cashbackRate: 3.2 },
-  { id: "shopeefood", name: "ShopeeFood", logoEmoji: "🍜", cashbackRate: 6.0 },
+  { id: "shopee", name: "Shopee", cashbackRate: 1.8 },
+  { id: "lazada", name: "Lazada", cashbackRate: 3.8 },
+  { id: "tiki", name: "Tiki", cashbackRate: 3.2 },
+  { id: "shopeefood", name: "ShopeeFood", cashbackRate: 6.0 },
 ];
 
 const EXAMPLE_ORDER = 500_000;
 
 export default async function LandingPage() {
-  let shops: { id: string; name: string; logoEmoji: string; cashbackRate: number }[] =
+  let shops: { id: string; name: string; cashbackRate: number }[] =
     FALLBACK_SHOPS;
   try {
     const dbShops = await prisma.shop.findMany({
       orderBy: { cashbackRate: "desc" },
-      select: { id: true, name: true, logoEmoji: true, cashbackRate: true },
+      select: { id: true, name: true, cashbackRate: true },
     });
     if (dbShops.length > 0) {
       shops = dbShops;
@@ -152,7 +152,7 @@ export default async function LandingPage() {
                   aria-hidden="true"
                   className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-surface-muted text-lg font-extrabold text-foreground"
                 >
-                  {shop.name.charAt(0).toUpperCase()}
+                  {shopInitial(shop.name)}
                 </span>
                 <span className="flex flex-col gap-0.5">
                   <span className="text-[15px] font-bold text-foreground">{shop.name}</span>

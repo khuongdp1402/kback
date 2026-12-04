@@ -1,3 +1,4 @@
+import { shopInitial } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { getWalletSummary } from "@/lib/wallet";
 import { getMembershipStatus } from "@/lib/membership";
@@ -19,7 +20,7 @@ export async function GET(request: Request) {
     getMembershipStatus(user.id),
     prisma.transaction.findMany({
       where: { userId: user.id },
-      include: { shop: { select: { name: true, logoEmoji: true } } },
+      include: { shop: { select: { name: true } } },
       orderBy: { createdAt: "desc" },
       take: 20,
     }),
@@ -44,7 +45,7 @@ export async function GET(request: Request) {
     transactions: transactions.map((tx) => ({
       id: tx.id,
       shopName: tx.shop.name,
-      shopEmoji: tx.shop.name.charAt(0).toUpperCase(),
+      shopInitial: shopInitial(tx.shop.name),
       orderAmount: tx.orderAmount,
       cashbackAmount: tx.cashbackAmount,
       status: tx.status,

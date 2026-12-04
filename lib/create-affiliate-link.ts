@@ -10,7 +10,6 @@ export type CreateAffiliateLinkResult =
       ok: true;
       trackedUrl: string;
       shopName: string;
-      shopEmoji: string;
       estimate: CashbackEstimate;
     }
   | { ok: false; error: "unrecognized" | "shop_not_configured" };
@@ -85,7 +84,6 @@ export async function createAffiliateLinkForUser(
     ok: true,
     trackedUrl,
     shopName: shop.name,
-    shopEmoji: shop.name.charAt(0).toUpperCase(),
     estimate: buildEstimate(shop, membership.shareRate, membership.label),
   };
 }

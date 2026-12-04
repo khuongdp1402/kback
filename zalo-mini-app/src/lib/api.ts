@@ -5,7 +5,7 @@ const API_BASE = (import.meta.env.VITE_KBACK_API_URL || "https://kback.store").r
 /** Mirrors lib/cashback-rate.ts CashbackEstimate on the backend. */
 export interface CashbackEstimate {
   shopName: string;
-  shopEmoji: string;
+  shopInitial: string;
   network: string;
   userRate: number;
   topTierRate: number;
@@ -34,7 +34,7 @@ export interface MeResponse {
   transactions: {
     id: string;
     shopName: string;
-    shopEmoji: string;
+    shopInitial: string;
     orderAmount: number;
     cashbackAmount: number;
     status: string;
@@ -52,7 +52,6 @@ export interface DealItem {
   imageUrl: string;
   note: string;
   shopName: string;
-  shopEmoji: string;
   rateFrom: number;
   settlement: string;
   publishedAt: string;
@@ -174,7 +173,7 @@ export const api = {
   estimate: (url: string) =>
     request<{ estimate: CashbackEstimate }>("/api/zalo/estimate", { method: "POST", body: { url } }),
   createLink: (url: string) =>
-    request<{ trackedUrl: string; shop: { name: string; logoEmoji: string }; estimate: CashbackEstimate }>(
+    request<{ trackedUrl: string; shop: { name: string }; estimate: CashbackEstimate }>(
       "/api/zalo/paste-link",
       { method: "POST", body: { url } },
     ),

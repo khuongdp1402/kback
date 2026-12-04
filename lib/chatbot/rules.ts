@@ -156,7 +156,7 @@ export class RuleBasedResponder implements ChatResponder {
     if (!ctx.userId) return result([LOGIN_REPLY]);
     const txs = await prisma.transaction.findMany({
       where: { userId: ctx.userId },
-      include: { shop: { select: { name: true, logoEmoji: true } } },
+      include: { shop: { select: { name: true } } },
       orderBy: { createdAt: "desc" },
       take: 3,
     });
@@ -168,7 +168,7 @@ export class RuleBasedResponder implements ChatResponder {
       ]);
     }
     const lines = txs.map(
-      (t) => `${t.shop.logoEmoji} ${t.shop.name}: +${formatVnd(t.cashbackAmount)} — ${statusLabel(t.status)}`,
+      (t) => `${t.shop.name}: +${formatVnd(t.cashbackAmount)} — ${statusLabel(t.status)}`,
     );
     return result(
       [
@@ -222,7 +222,7 @@ export class RuleBasedResponder implements ChatResponder {
       ctx.userId ? getMembershipStatus(ctx.userId) : Promise.resolve(null),
     ]);
     const share = membership?.shareRate ?? NEW_MEMBER_SHARE;
-    const lines = shops.map((s) => `${s.logoEmoji} ${s.name}: ${userCashbackRate(s.cashbackRate, share)}%`);
+    const lines = shops.map((s) => `${s.name}: ${userCashbackRate(s.cashbackRate, share)}%`);
     return result(
       [
         {

@@ -1,3 +1,4 @@
+import { ShopTile } from "@/components/shop-tile";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -52,7 +53,7 @@ export default async function TransactionsPage() {
                   <tr key={tx.id}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-light text-xs font-bold text-brand">{tx.shop.name.charAt(0).toUpperCase()}</span>
+                        <ShopTile name={tx.shop.name} size="sm" />
                         <span className="font-medium text-foreground">{tx.shop.name}</span>
                       </div>
                     </td>

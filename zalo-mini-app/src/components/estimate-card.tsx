@@ -6,7 +6,7 @@ export function EstimateCard({ estimate }: { estimate: CashbackEstimate }) {
   return (
     <Box className="kb-card kb-estimate">
       <Box flex alignItems="center" className="kb-row-gap">
-        <span className="kb-emoji">{estimate.shopEmoji}</span>
+        <span className="kb-letter kb-letter-sm">{estimate.shopInitial}</span>
         <Text.Title size="small">{estimate.shopName}</Text.Title>
       </Box>
       <Text className="kb-mt8">
