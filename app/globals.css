@@ -101,3 +101,11 @@ h1, h2, h3 {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Native app shell (?app=1): the Expo tab bar replaces web navigation chrome. */
+html[data-app="1"] .app-hide {
+  display: none !important;
+}
+html[data-app="1"] .app-main {
+  padding-bottom: 1.5rem;
+}

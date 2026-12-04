@@ -1,130 +1,65 @@
-import { useRef, useState, useCallback, useEffect } from "react";
-import {
-  ActivityIndicator,
-  BackHandler,
-  Linking,
-  StyleSheet,
-  View,
-} from "react-native";
+import { useCallback, useState } from "react";
+import { useColorScheme } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { WebView, WebViewNavigation } from "react-native-webview";
-import Constants from "expo-constants";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
+import { View } from "react-native";
+import {
+  NavigationContainer,
+  createNavigationContainerRef,
+  DefaultTheme,
+} from "@react-navigation/native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { TABS, TabBar } from "./src/tabs";
+import { WebTab } from "./src/web-tab";
+import { ClipboardBanner } from "./src/clipboard-banner";
+import { COLORS } from "./src/theme";
 
-// The KBack web app — this native shell is a thin WebView wrapper around it, so every
-// feature (auth, shops, wallet, admin, Telegram linking) works identically to the browser
-// version with zero duplicated UI/API code. Override via app.json "extra.kbackUrl" for local
-// dev against a tunneled dev server; defaults to production.
-const KBACK_URL: string =
-  (Constants.expoConfig?.extra?.kbackUrl as string | undefined) ??
-  "https://kback.store";
+const Tab = createBottomTabNavigator();
+const navRef = createNavigationContainerRef();
 
-const KBACK_HOST = (() => {
-  try {
-    return new URL(KBACK_URL).hostname;
-  } catch {
-    return "";
-  }
-})();
+function Shell() {
+  const scheme = useColorScheme() === "dark" ? "dark" : "light";
+  const insets = useSafeAreaInsets();
+  const c = COLORS[scheme];
+  // Home tab path; changes when the clipboard banner sends a pasted link to /dashboard.
+  const [homePath, setHomePath] = useState("/dashboard");
 
-// Hosts that should open inside the WebView (KBack itself, its auth flow, and AccessTrade's
-// tracking domains so "Mua ngay" redirects land the user on the real merchant page without
-// leaving the app). Everything else (the merchant sites themselves, e.g. shopee.vn) opens in
-// the system browser — buying on Shopee/Tiki should use their real app/site experience, not be
-// trapped inside KBack's WebView.
-const IN_APP_HOSTS = [
-  ...(KBACK_HOST ? [KBACK_HOST] : []),
-  "go.isclix.com", // AccessTrade deep link redirect chain
-  "shorten.asia", // AccessTrade short links
-  "click.accesstrade.vn",
-];
-
-function isInAppHost(url: string): boolean {
-  try {
-    const { hostname } = new URL(url);
-    return IN_APP_HOSTS.some((h) => hostname === h || hostname.endsWith(`.${h}`));
-  } catch {
-    return false;
-  }
-}
-
-export default function App() {
-  const webviewRef = useRef<WebView>(null);
-  const [loading, setLoading] = useState(true);
-  const [canGoBack, setCanGoBack] = useState(false);
-
-  const handleNavigationStateChange = useCallback((nav: WebViewNavigation) => {
-    setCanGoBack(nav.canGoBack);
+  const openPasted = useCallback((url: string) => {
+    setHomePath(`/dashboard?paste=${encodeURIComponent(url)}`);
+    if (navRef.isReady()) navRef.navigate("Home" as never);
   }, []);
-
-  const handleShouldStartLoad = useCallback((request: { url: string }) => {
-    if (isInAppHost(request.url)) return true;
-    // Real merchant URL (Shopee, Tiki, TikTok Shop, ...) — hand off to the system browser/app
-    // so the user gets the merchant's own app if installed, and so KBack's WebView never has
-    // to render a third-party checkout flow.
-    void Linking.openURL(request.url);
-    return false;
-  }, []);
-
-  // Android hardware back button navigates the WebView's own history first, and only lets the
-  // app close once there's nothing left to go back to.
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      if (canGoBack) {
-        webviewRef.current?.goBack();
-        return true;
-      }
-      return false;
-    });
-    return () => subscription.remove();
-  }, [canGoBack]);
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>
-        <StatusBar style="dark" />
-        <View style={styles.container}>
-          <WebView
-            ref={webviewRef}
-            source={{ uri: KBACK_URL }}
-            style={styles.webview}
-            onLoadEnd={() => setLoading(false)}
-            onNavigationStateChange={handleNavigationStateChange}
-            onShouldStartLoadWithRequest={handleShouldStartLoad}
-            pullToRefreshEnabled
-            allowsBackForwardNavigationGestures
-            sharedCookiesEnabled
-            thirdPartyCookiesEnabled
-            startInLoadingState={false}
-            decelerationRate="normal"
-          />
-          {loading && (
-            <View style={styles.loadingOverlay}>
-              <ActivityIndicator size="large" color="#a97318" />
-            </View>
-          )}
-        </View>
-      </SafeAreaView>
-    </SafeAreaProvider>
+    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
+      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+      <NavigationContainer
+        ref={navRef}
+        theme={{
+          ...DefaultTheme,
+          dark: scheme === "dark",
+          colors: { ...DefaultTheme.colors, background: c.bg, card: c.surface, border: c.border, text: c.foreground },
+        }}
+      >
+        <Tab.Navigator
+          screenOptions={{ headerShown: false, lazy: true }}
+          tabBar={(props) => <TabBar {...props} scheme={scheme} />}
+        >
+          {TABS.map((t) => (
+            <Tab.Screen key={t.name} name={t.name}>
+              {() => <WebTab path={t.name === "Home" ? homePath : t.path} theme={scheme} />}
+            </Tab.Screen>
+          ))}
+        </Tab.Navigator>
+      </NavigationContainer>
+      <ClipboardBanner scheme={scheme} bottomOffset={insets.bottom + 72} onOpen={openPasted} />
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: "#fbf8f2", // matches KBack's --background token (light theme)
-  },
-  container: {
-    flex: 1,
-  },
-  webview: {
-    flex: 1,
-    backgroundColor: "#fbf8f2",
-  },
-  loadingOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: "#fbf8f2",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <Shell />
+    </SafeAreaProvider>
+  );
+}

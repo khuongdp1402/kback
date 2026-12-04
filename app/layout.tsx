@@ -10,7 +10,7 @@ const beVietnamPro = Be_Vietnam_Pro({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const themeInit = `try{var t=localStorage.getItem("kback-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`;
+const themeInit = `try{var t=localStorage.getItem("kback-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}try{if(/[?&]app=1(&|$)/.test(location.search))sessionStorage.setItem("kback-app","1");if(/[?&]app=1(&|$)/.test(location.search)||sessionStorage.getItem("kback-app")==="1")document.documentElement.dataset.app="1"}catch(e){}`;
 
 export const metadata: Metadata = {
   title: "KBack — Mua sắm thật, hoàn tiền thật",

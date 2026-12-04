@@ -5,9 +5,9 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "scheme": "kback",
-    "backgroundColor": "#fbf8f2",
+    "backgroundColor": "#FFFAF3",
     "extra": {
       "kbackUrl": "https://kback.store"
     },
@@ -18,7 +18,7 @@
     "android": {
       "package": "app.kback.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#a97318",
+        "backgroundColor": "#FCC988",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -26,6 +26,11 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFAF3"
     }
   }
 }
