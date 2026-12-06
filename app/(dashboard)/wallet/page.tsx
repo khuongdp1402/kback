@@ -18,10 +18,14 @@ export default async function WalletPage() {
   }
   const userId = session.user.id;
 
-  const [wallet, membership, payoutRequests] = await Promise.all([
+  const [wallet, membership, payoutRequests, userBank] = await Promise.all([
     getWalletSummary(userId),
     getMembershipStatus(userId),
     prisma.payoutRequest.findMany({ where: { userId }, orderBy: { createdAt: "desc" } }),
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: { bankName: true, bankAccountNumber: true, bankAccountName: true },
+    }),
   ]);
 
   return (
@@ -68,7 +72,10 @@ export default async function WalletPage() {
             Tối đa {formatVnd(wallet.availableBalance)} khả dụng để rút.
           </p>
           <div className="mt-5">
-            <PayoutForm availableBalance={wallet.availableBalance} />
+            <PayoutForm
+              availableBalance={wallet.availableBalance}
+              defaultBank={userBank ?? undefined}
+            />
           </div>
         </Card>
 

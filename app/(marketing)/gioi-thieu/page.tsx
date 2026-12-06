@@ -1,4 +1,7 @@
 import { Card } from "@/components/ui/card";
+import { LEGAL } from "@/lib/legal";
+
+export const dynamic = "force-dynamic";
 
 export default function AboutPage() {
   return (
@@ -36,12 +39,41 @@ export default function AboutPage() {
           </li>
           <li>Không yêu cầu nạp tiền, đặt cọc hay mua gói thành viên để bắt đầu sử dụng.</li>
         </ul>
-        <h2 className="pt-2 text-base font-semibold text-foreground">Thông tin pháp nhân</h2>
-        <p className="text-muted-foreground">
-          [Điền tên hộ kinh doanh/doanh nghiệp, mã số thuế, địa chỉ đăng ký kinh doanh sau khi
-          hoàn tất thủ tục đăng ký — bắt buộc để thông báo website thương mại điện tử với Bộ Công
-          Thương theo Nghị định 52/2013/NĐ-CP.]
-        </p>
+        <h2 className="pt-2 text-base font-semibold text-foreground">Thông tin vận hành & liên hệ</h2>
+        {LEGAL.entityName || LEGAL.contactEmail ? (
+          <ul className="list-disc space-y-1.5 pl-5 text-muted-foreground">
+            {LEGAL.entityName && (
+              <li>
+                Đơn vị / Người vận hành: <strong className="text-foreground">{LEGAL.entityName}</strong>
+              </li>
+            )}
+            {LEGAL.taxCode && (
+              <li>
+                Mã số thuế: <strong className="text-foreground">{LEGAL.taxCode}</strong>
+              </li>
+            )}
+            {LEGAL.address && (
+              <li>
+                Địa chỉ: <strong className="text-foreground">{LEGAL.address}</strong>
+              </li>
+            )}
+            {LEGAL.contactEmail && (
+              <li>
+                Email hỗ trợ:{" "}
+                <a
+                  href={`mailto:${LEGAL.contactEmail}`}
+                  className="font-medium text-foreground underline"
+                >
+                  {LEGAL.contactEmail}
+                </a>
+              </li>
+            )}
+          </ul>
+        ) : (
+          <p className="text-muted-foreground">
+            [Điền thông tin vận hành trong biến môi trường LEGAL_ENTITY_NAME / LEGAL_CONTACT_EMAIL.]
+          </p>
+        )}
       </Card>
     </div>
   );

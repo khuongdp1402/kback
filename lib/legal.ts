@@ -1,8 +1,17 @@
-/** Legal-entity info for the footer; read from env, shown only when filled in. */
-export const LEGAL: { entityName?: string; taxCode?: string; address?: string } = {
-  entityName: process.env.LEGAL_ENTITY_NAME?.trim() || undefined,
-  taxCode: process.env.LEGAL_TAX_CODE?.trim() || undefined,
-  address: process.env.LEGAL_ADDRESS?.trim() || undefined,
+/** Legal-entity info for the footer; read from env at runtime, shown only when filled in. */
+export const LEGAL = {
+  get entityName(): string | undefined {
+    return process.env.LEGAL_ENTITY_NAME?.trim() || undefined;
+  },
+  get taxCode(): string | undefined {
+    return process.env.LEGAL_TAX_CODE?.trim() || undefined;
+  },
+  get address(): string | undefined {
+    return process.env.LEGAL_ADDRESS?.trim() || undefined;
+  },
+  get contactEmail(): string | undefined {
+    return process.env.LEGAL_CONTACT_EMAIL?.trim() || undefined;
+  },
 };
 
 export const SETTLEMENT_FALLBACK = "tuỳ sàn, thường 1–3 tháng";

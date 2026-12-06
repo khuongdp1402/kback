@@ -78,6 +78,11 @@ export async function requestPayout(userId: string, rawBody: unknown): Promise<R
         throw new InsufficientBalanceError();
       }
 
+      await tx.user.update({
+        where: { id: userId },
+        data: { bankName, bankAccountNumber, bankAccountName },
+      });
+
       return tx.payoutRequest.create({
         data: {
           userId,
@@ -104,11 +109,18 @@ export async function requestPayout(userId: string, rawBody: unknown): Promise<R
       bankInfo: { bankName, accountNumber: bankAccountNumber, accountName: bankAccountName },
     });
 
+    const nextStatus =
+      result.state === "PAID"
+        ? "PAID"
+        : result.state === "PROCESSING"
+          ? "APPROVED"
+          : "PENDING";
+
     payoutRequest = await prisma.payoutRequest.update({
       where: { id: payoutRequest.id },
       data: {
         providerRef: result.providerRef,
-        status: result.state === "PAID" ? "PAID" : "APPROVED",
+        status: nextStatus,
       },
     });
   } catch (error) {

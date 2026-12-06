@@ -5,7 +5,7 @@ import { LegalFooter } from "../components/legal-footer";
 import { currentTheme, applyTheme, type Theme } from "../lib/theme";
 import { NotificationsCard } from "../components/notifications-card";
 
-const BANKS = ["Vietcombank", "Techcombank", "BIDV", "VietinBank", "MB Bank", "ACB", "VPBank", "Sacombank", "TPBank", "Agribank"];
+const BANKS = ["Timo Bank", "Vietcombank", "Techcombank", "BIDV", "VietinBank", "MB Bank", "ACB", "VPBank", "Sacombank", "TPBank", "Agribank"];
 
 const STATUS_CLASS: Record<string, string> = {
   CONFIRMED: "kb-badge kb-badge-success",
@@ -36,7 +36,18 @@ export default function WalletPage() {
     setLoadError(null);
     api
       .me()
-      .then(setData)
+      .then((res) => {
+        setData(res);
+        if (res.user.bankName && BANKS.includes(res.user.bankName)) {
+          setBankName(res.user.bankName);
+        }
+        if (res.user.bankAccountNumber) {
+          setAccountNumber((prev) => prev || res.user.bankAccountNumber || "");
+        }
+        if (res.user.bankAccountName) {
+          setAccountName((prev) => prev || res.user.bankAccountName || "");
+        }
+      })
       .catch((err: Error) => setLoadError(err.message));
   }, []);
 

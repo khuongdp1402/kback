@@ -32,7 +32,14 @@ export async function GET(request: Request) {
   ]);
 
   return zaloJson(request, {
-    user: { id: user.id, name: user.name, avatarUrl: user.avatarUrl },
+    user: {
+      id: user.id,
+      name: user.name,
+      avatarUrl: user.avatarUrl,
+      bankName: user.bankName,
+      bankAccountNumber: user.bankAccountNumber,
+      bankAccountName: user.bankAccountName,
+    },
     wallet,
     minPayoutAmount: MIN_PAYOUT_AMOUNT,
     membership: {

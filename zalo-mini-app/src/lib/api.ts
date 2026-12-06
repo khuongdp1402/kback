@@ -18,6 +18,9 @@ export interface SessionUser {
   id: string;
   name: string;
   avatarUrl: string | null;
+  bankName?: string | null;
+  bankAccountNumber?: string | null;
+  bankAccountName?: string | null;
 }
 
 export interface MeResponse {

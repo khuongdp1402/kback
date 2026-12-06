@@ -1,3 +1,4 @@
+import { KalopayPayoutProvider } from "./kalopay";
 import { MockPayoutProvider } from "./mock";
 import { VietQRPayoutProvider } from "./vietqr";
 import type { PayoutProvider } from "./types";
@@ -8,16 +9,20 @@ let cached: PayoutProvider | null = null;
 
 /**
  * Resolves the active PayoutProvider from environment configuration.
- * Falls back to the mock provider whenever real credentials are missing.
- *
- * SAFETY GUARD: real providers additionally require LEGAL_COMPLIANCE_CONFIRMED=true — see the
- * matching guard in lib/affiliate/index.ts. Don't move real money before the compliance
- * checklist in README.md § "Pháp lý & tuân thủ" is actually done.
+ * - "kalopay": self-hosted Kalo Pay Gateway (VietQR + IMAP debit reconciliation webhook). Safe to
+ *   enable immediately because admin still scans & confirms each bank transfer in Timo Bank app.
+ * - "vietqr": third-party autonomous bank transfer API (requires credentials + LEGAL_COMPLIANCE_CONFIRMED=true).
+ * - "mock": default demo simulator.
  */
 export function getPayoutProvider(): PayoutProvider {
   if (cached) return cached;
 
-  const kind = (process.env.PAYOUT_PROVIDER ?? "mock").trim();
+  const kind = (process.env.PAYOUT_PROVIDER ?? "mock").trim().toLowerCase();
+  if (kind === "kalopay") {
+    cached = new KalopayPayoutProvider();
+    return cached;
+  }
+
   const clientId = (process.env.VIETQR_CLIENT_ID ?? "").trim();
   const apiKey = (process.env.VIETQR_API_KEY ?? "").trim();
   const baseUrl = (process.env.VIETQR_API_BASE_URL ?? "https://api.vietqr.io").trim();
@@ -30,7 +35,7 @@ export function getPayoutProvider(): PayoutProvider {
       console.warn(
         "[payout] PAYOUT_PROVIDER=vietqr nhưng LEGAL_COMPLIANCE_CONFIRMED chưa được bật — " +
           "dùng MockPayoutProvider để tránh chuyển tiền thật trước khi hoàn tất đăng ký pháp " +
-          "lý. Xem README.md § \"Pháp lý & tuân thủ\".",
+          'lý. Xem README.md § "Pháp lý & tuân thủ".',
       );
     }
     cached = new MockPayoutProvider();

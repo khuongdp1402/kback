@@ -18,7 +18,7 @@ services:
     networks:
       - wedding-net
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: [ "CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" ]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -29,7 +29,7 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: kback-video-worker
-    profiles: ["video-worker"]
+    profiles: [ "video-worker" ]
     restart: unless-stopped
     env_file:
       - path: .env.docker
@@ -38,7 +38,7 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgresql://wedding:wedding_secret@wedding-db:5432/kback?schema=public}
       STORAGE_PROVIDER: ${STORAGE_PROVIDER:-local_disk}
     entrypoint: []
-    command: ["npm", "run", "assemble-worker"]
+    command: [ "npm", "run", "assemble-worker" ]
     volumes:
       - uploads_data:/app/public/uploads
       - generated_data:/app/public/generated
@@ -54,9 +54,9 @@ services:
     env_file:
       - path: .env.docker
         required: false
-    entrypoint: ["/bin/sh", "-c"]
+    entrypoint: [ "/bin/sh", "-c" ]
     command:
-      - 'while true; do curl -fsS -m 300 -X POST -H "Authorization: Bearer $$CRON_SECRET" http://app:3000/api/cron/affiliate-sync || echo "[cron] affiliate-sync failed"; echo; sleep 1800; done'
+      - 'while true; do curl -fsS -m 300 -X POST -H "Authorization: Bearer $$CRON_SECRET" http://kback-app:3000/api/cron/affiliate-sync || echo "[cron] affiliate-sync failed"; echo; sleep 1800; done'
     depends_on:
       app:
         condition: service_healthy
@@ -70,7 +70,7 @@ services:
     env_file:
       - path: .env.docker
         required: false
-    command: ["tunnel", "--no-autoupdate", "run"]
+    command: [ "tunnel", "--no-autoupdate", "run" ]
     depends_on:
       app:
         condition: service_healthy

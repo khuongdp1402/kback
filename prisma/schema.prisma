@@ -62,6 +62,10 @@ model User {
   /// When the user accepted requestSendNotification() in the Zalo Mini App. null = never asked
   /// or declined — Zalo pushes are skipped, in-app notifications still work.
   zaloNotifyOptInAt DateTime?
+  /// Default payout bank account saved for this user (auto-filled on /wallet and Zalo Mini App).
+  bankName          String?
+  bankAccountNumber String?
+  bankAccountName   String?
   createdAt     DateTime       @default(now())
   clicks        Click[]
   transactions  Transaction[]

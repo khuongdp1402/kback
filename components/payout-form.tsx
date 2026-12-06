@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
 const banks = [
+  "Timo Bank",
   "Vietcombank",
   "Techcombank",
   "BIDV",
@@ -13,23 +14,75 @@ const banks = [
   "ACB",
   "VPBank",
   "Sacombank",
+  "TPBank",
+  "Agribank",
   "Momo (ví điện tử)",
 ];
 
-export function PayoutForm({ availableBalance }: { availableBalance: number }) {
+interface DefaultBank {
+  bankName?: string | null;
+  bankAccountNumber?: string | null;
+  bankAccountName?: string | null;
+}
+
+export function PayoutForm({
+  availableBalance,
+  defaultBank,
+}: {
+  availableBalance: number;
+  defaultBank?: DefaultBank;
+}) {
   const router = useRouter();
+  const bankOptions =
+    defaultBank?.bankName && !banks.includes(defaultBank.bankName)
+      ? [defaultBank.bankName, ...banks]
+      : banks;
+  const initialBank =
+    defaultBank?.bankName && bankOptions.includes(defaultBank.bankName)
+      ? defaultBank.bankName
+      : bankOptions[0];
   const [amount, setAmount] = useState("");
-  const [bankName, setBankName] = useState(banks[0]);
-  const [bankAccountNumber, setBankAccountNumber] = useState("");
-  const [bankAccountName, setBankAccountName] = useState("");
+  const [bankName, setBankName] = useState(initialBank);
+  const [bankAccountNumber, setBankAccountNumber] = useState(
+    defaultBank?.bankAccountNumber ?? "",
+  );
+  const [bankAccountName, setBankAccountName] = useState(
+    defaultBank?.bankAccountName ?? "",
+  );
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
+  const [success, setSuccess] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [savingBank, setSavingBank] = useState(false);
+
+  async function handleSaveBank() {
+    setError(null);
+    setSuccess(null);
+    setSavingBank(true);
+    const res = await fetch("/api/account/bank", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        bankName,
+        bankAccountNumber,
+        bankAccountName,
+      }),
+    });
+    setSavingBank(false);
+
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setError(data.error ?? "Không thể lưu thông tin ngân hàng");
+      return;
+    }
+
+    setSuccess("Đã lưu thông tin ngân hàng mặc định.");
+    router.refresh();
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    setSuccess(false);
+    setSuccess(null);
 
     const numericAmount = Number(amount);
     if (!numericAmount || numericAmount < 10000) {
@@ -60,10 +113,8 @@ export function PayoutForm({ availableBalance }: { availableBalance: number }) {
       return;
     }
 
-    setSuccess(true);
+    setSuccess("Yêu cầu rút tiền đã được tạo và đang xử lý.");
     setAmount("");
-    setBankAccountNumber("");
-    setBankAccountName("");
     router.refresh();
   }
 
@@ -95,7 +146,7 @@ export function PayoutForm({ availableBalance }: { availableBalance: number }) {
           onChange={(e) => setBankName(e.target.value)}
           className="w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
         >
-          {banks.map((bank) => (
+          {bankOptions.map((bank) => (
             <option key={bank} value={bank}>
               {bank}
             </option>
@@ -130,14 +181,20 @@ export function PayoutForm({ availableBalance }: { availableBalance: number }) {
         />
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
-      {success && (
-        <p className="text-sm text-brand-dark">
-          Yêu cầu rút tiền đã được tạo và đang xử lý.
-        </p>
-      )}
-      <Button type="submit" className="w-full" disabled={loading}>
-        {loading ? "Đang gửi yêu cầu..." : "Yêu cầu rút tiền"}
-      </Button>
+      {success && <p className="text-sm text-brand-dark">{success}</p>}
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <Button type="submit" className="flex-1" disabled={loading || savingBank}>
+          {loading ? "Đang gửi yêu cầu..." : "Yêu cầu rút tiền"}
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          disabled={loading || savingBank}
+          onClick={handleSaveBank}
+        >
+          {savingBank ? "Đang lưu..." : "Lưu TK ngân hàng"}
+        </Button>
+      </div>
     </form>
   );
 }

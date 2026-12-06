@@ -1,0 +1,11 @@
+.git
+.next
+node_modules
+**/node_modules
+mobile
+zalo-mini-app
+.env
+.env.*
+!.env.example
+app/generated/prisma
+npm-debug.log*

@@ -43,11 +43,20 @@ export function SiteFooter() {
             Shop; tên thương hiệu thuộc về chủ sở hữu. Tiền hoàn chỉ được ghi nhận khi sàn xác nhận
             đơn hợp lệ.
           </p>
-          {LEGAL.entityName && (
+          {(LEGAL.entityName || LEGAL.contactEmail) && (
             <p>
               {LEGAL.entityName}
               {LEGAL.taxCode && ` · MST ${LEGAL.taxCode}`}
               {LEGAL.address && ` · ${LEGAL.address}`}
+              {LEGAL.contactEmail && (
+                <>
+                  {LEGAL.entityName ? " · " : ""}
+                  Liên hệ:{" "}
+                  <a href={`mailto:${LEGAL.contactEmail}`} className="underline hover:text-foreground">
+                    {LEGAL.contactEmail}
+                  </a>
+                </>
+              )}
             </p>
           )}
           <p>© {new Date().getFullYear()} KBack</p>
