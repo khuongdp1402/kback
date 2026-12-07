@@ -1,8 +1,9 @@
 services:
-  app:
+  kback-app:
     build:
       context: .
       dockerfile: Dockerfile
+    image: kback-app:latest
     container_name: kback-app
     restart: unless-stopped
     env_file:
@@ -58,7 +59,7 @@ services:
     command:
       - 'while true; do curl -fsS -m 300 -X POST -H "Authorization: Bearer $$CRON_SECRET" http://kback-app:3000/api/cron/affiliate-sync || echo "[cron] affiliate-sync failed"; echo; sleep 1800; done'
     depends_on:
-      app:
+      kback-app:
         condition: service_healthy
     networks:
       - wedding-net
@@ -72,7 +73,7 @@ services:
         required: false
     command: [ "tunnel", "--no-autoupdate", "run" ]
     depends_on:
-      app:
+      kback-app:
         condition: service_healthy
     networks:
       - wedding-net

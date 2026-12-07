@@ -16,7 +16,7 @@ export async function GET() {
       latencyMs: Date.now() - startedAt,
       providers: {
         affiliate: getAffiliateProvider().name,
-        payout: getPayoutProvider().name,
+        payout: getPayoutProvider().name === "kalopay" ? "bank_transfer" : getPayoutProvider().name,
         storage: getStorageProvider().name,
       },
       timestamp: new Date().toISOString(),
